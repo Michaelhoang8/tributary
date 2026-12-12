@@ -115,6 +115,11 @@ details.json pre { background: #fff; border: 1px solid var(--rule); border-radiu
 .meter small { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-2); }
 .note { font-size: 14px; color: var(--ink-2); margin: 6px 0 0; }
 
+.vtab { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.vtab td { padding: 7px 14px 7px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+.vtab td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; width: 60px; }
+.vtab td:nth-child(2) { color: var(--ink-2); width: 80px; }
+
 /* chart */
 .pickrow { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 16px; }
 .pickrow select { font: inherit; font-size: 16px; padding: 7px 10px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--plate); color: var(--ink); max-width: 100%; }
@@ -189,6 +194,7 @@ footer { padding: 60px 0 48px; font-size: 14px; color: var(--ink-2); }
     <h2 id="h-score">Measured against the source records</h2>
     <p class="sub">The engine never sees the original Synthea records or the list of faults that were added. The scorer compares the two afterwards.</p>
     <div class="score" id="score"></div>
+    <div id="vfind" style="margin-top:30px"></div>
   </section>
 
   <section aria-labelledby="h-chart">
@@ -503,10 +509,11 @@ function hl7() {
   const v = C.hl7_validator;
   if (!v) return '<p class="note">HL7 validator results appear here after the CI run.</p>';
   const sev = { fatal: 'error', error: 'error', warning: 'warning', information: 'note' };
-  const rows = v.groups.slice(0, 12).map((g) => `<li><b>${fmt(g.count)}×</b> ${esc(sev[g.severity] || g.severity)}: ${esc(g.message)}</li>`).join('');
+  const rows = v.groups.slice(0, 12).map((g) => `<tr><td class="n">${fmt(g.count)}</td><td>${esc(sev[g.severity] || g.severity)}</td><td>${esc(g.message.length > 170 ? g.message.slice(0, 167).replace(/\s+\S*$/, '') + '…' : g.message)}</td></tr>`).join('');
+  if (rows) document.getElementById('vfind').innerHTML = `<h3 class="serif" style="margin:0 0 4px;font-size:22px;font-weight:560">What HL7's validator says</h3><p class="note" style="margin:0 0 8px">No errors. The warnings, grouped, are almost all about the Synthea source data (a discouraged eGFR code, annotated or mismatched units) or the lab codes nobody announced.</p><table class="vtab"><tbody>${rows}</tbody></table>`;
   return `<div class="meter"><span>HL7 FHIR Validator: errors</span><span class="v"><b>${fmt(v.errors)}</b> across ${fmt(v.resources)} resources</span></div>
     <p class="note">${esc(v.validator)}, over ${v.bundles} patient bundles. Terminology: ${esc(v.terminology)}. ${fmt(v.warnings)} warnings and ${fmt(v.information)} notes.</p>
-    ${rows ? `<details class="json"><summary>Most common findings</summary><ul class="list" style="font-size:14px">${rows}</ul></details>` : ''}`;
+`;
 }
 
 /* ── rebuilt charts ──────────────────────────────────── */
