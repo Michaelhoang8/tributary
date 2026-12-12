@@ -176,7 +176,7 @@ def lab_catalogue(t: Truth) -> list[dict]:
             code, n = f'{base}{n}{"-" + spec if spec else ""}', n + 1
         used.add(code)
         si = SI_UNITS.get(loinc)
-        rows.append({'local_code': code, 'local_name': display[:60], 'loinc': loinc,
+        rows.append({'local_code': code, 'local_name': display[:60].strip(), 'loinc': loinc,
                      'sent_unit': si[0] if si else '', 'factor': f'{si[1]:.6g}' if si else '1', 'dp': si[2] if si else ''})
     return rows
 
@@ -306,7 +306,7 @@ def build(t: Truth) -> tuple[list[Out], dict]:
                     unit, val = x.unit or '', f'{x.value:.2f}'.rstrip('0').rstrip('.')
                 obx = v2.segment('OBX', str(i), 'NM', obx3, '', val, v2.comp(unit, unit, 'UCUM'), '', '', '', '', 'F', '', '', v2.ts(when))
             elif x.kind == 'coded':
-                obx = v2.segment('OBX', str(i), 'CWE', obx3, '', v2.comp(x.code, x.code_display, 'SCT'), '', '', '', '', '', 'F', '', '', v2.ts(when))
+                obx = v2.segment('OBX', str(i), 'CWE', obx3, '', v2.comp(x.code, x.code_display, 'LN' if x.code_system == 'http://loinc.org' else 'SCT'), '', '', '', '', '', 'F', '', '', v2.ts(when))
             else:
                 obx = v2.segment('OBX', str(i), 'ST', obx3, '', v2.escape(x.text), '', '', '', '', '', 'F', '', '', v2.ts(when))
             segs.append(obx)

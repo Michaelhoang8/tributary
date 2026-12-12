@@ -37,6 +37,28 @@ def prepare() -> None:
         (inp / f'{pid}.json').write_text(json.dumps(bundle))
         n += len(items)
     print(f'prepared {len(by_patient)} bundles holding {n} resources')
+    terminology()
+
+
+def terminology() -> None:
+    """Our own code systems, given to the validator with -ig so local codes are checked too."""
+    import csv
+    ig = VDIR / 'ig'
+    shutil.rmtree(ig, ignore_errors=True)
+    ig.mkdir(parents=True)
+    with open(ROOT / 'build' / 'feed' / 'lab_catalogue.csv') as f:
+        concepts = [{'code': r['local_code'], 'display': r['local_name']} for r in csv.DictReader(f)]
+    lab = {'resourceType': 'CodeSystem', 'id': 'meridian-lab-codes', 'url': 'https://tributary.example/CodeSystem/meridian-lab-codes',
+           'version': '2024-12', 'name': 'MeridianLabCodes', 'title': 'Meridian Reference Lab local test codes', 'status': 'active',
+           'experimental': True, 'publisher': 'tributary (fictional lab)', 'caseSensitive': True,
+           'description': 'The lab catalogue as published when the feed went live. It is a fragment: the lab has since added codes it did not announce.',
+           'content': 'fragment', 'count': len(concepts), 'concept': concepts}
+    tags = {'resourceType': 'CodeSystem', 'id': 'engine-tags', 'url': 'https://tributary.example/CodeSystem/engine-tags', 'version': '1',
+            'name': 'EngineTags', 'title': 'tributary engine tags', 'status': 'active', 'experimental': True, 'caseSensitive': True,
+            'content': 'complete', 'concept': [{'code': 'unmapped-local-code', 'display': 'Local code with no LOINC mapping'}]}
+    for cs in (lab, tags):
+        (ig / f"CodeSystem-{cs['id']}.json").write_text(json.dumps(cs, indent=1))
+    print(f'wrote {len(concepts)} local lab codes as a CodeSystem')
 
 
 def _outcomes(node):

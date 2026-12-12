@@ -19,6 +19,9 @@ CLASS = {'O': ('AMB', 'ambulatory'), 'E': ('EMER', 'emergency'), 'I': ('IMP', 'i
 PTYPE = {'HH': ('HH', 'home health'), 'VR': ('VR', 'virtual')}
 MARITAL = {'S': 'Never Married', 'M': 'Married', 'D': 'Divorced', 'W': 'Widowed', 'A': 'Annulled', 'L': 'Legally Separated'}
 TAGS = f'{BASE}/CodeSystem/engine-tags'
+# HL7 table 0396 coding-system names as sent in CWE.3
+CODING = {'SCT': 'http://snomed.info/sct', 'LN': 'http://loinc.org', 'UCUM': 'http://unitsofmeasure.org', 'CVX': 'http://hl7.org/fhir/sid/cvx'}
+CODING_NAME = {'SCT': 'SNOMED CT', 'LN': 'LOINC answer', 'UCUM': 'UCUM', 'CVX': 'CVX'}
 
 
 def iso(dt: datetime | None) -> str | None:
@@ -38,6 +41,30 @@ def title(s: str) -> str:
         out.append(ch.upper() if cap else ch)
         cap = not ch.isalpha()
     return ''.join(out)
+
+
+def _x(s: object) -> str:
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def narrative(r: dict) -> dict:
+    """A short human-readable summary, as FHIR asks every resource to carry (dom-6)."""
+    t = r['resourceType']
+    if t == 'Patient':
+        n = r['name'][0]
+        body = f"{' '.join(n.get('given', []))} {n.get('family', '')}, {r.get('gender', '')}, born {r.get('birthDate', '')}"
+    elif t == 'Encounter':
+        ty = ((r.get('type') or [{}])[0].get('coding') or [{}])[0].get('display', '')
+        body = f"{r['class'].get('display', r['class']['code'])} visit {ty} from {r.get('period', {}).get('start', '?')}".replace('  ', ' ')
+    elif t == 'Observation':
+        q = r.get('valueQuantity')
+        val = f"{q['value']:g} {q.get('unit', '')}" if q else (r.get('valueCodeableConcept') or {}).get('text') or r.get('valueString', '')
+        body = f"{r['code'].get('text', '')}: {val} ({r.get('effectiveDateTime', '')})"
+    elif t == 'DiagnosticReport':
+        body = f"{r['code'].get('text', '')}, {len(r.get('result', []))} results ({r.get('effectiveDateTime', '')})"
+    else:
+        body = f"{r['vaccineCode'].get('text', '')} on {r.get('occurrenceDateTime', '')}"
+    return {'status': 'generated', 'div': f'<div xmlns="http://www.w3.org/1999/xhtml">{_x(body)}</div>'}
 
 
 class Store:
@@ -86,8 +113,8 @@ class Store:
         ids = []
         for (system, value) in p['ids']:
             if system == 'SSA':
-                ids.append({'type': {'coding': [{'system': 'http://terminology.hl7.org/CodeSystem/v2-0203', 'code': 'SS'}]},
-                            'system': 'http://hl7.org/fhir/sid/us-ssn', 'value': value})
+                # 'SS' is in HL7 v2 table 0203 but not in FHIR R4's identifier-type value set; the system URI says it all.
+                ids.append({'system': 'http://hl7.org/fhir/sid/us-ssn', 'value': value})
             else:
                 ids.append({'type': {'coding': [{'system': 'http://terminology.hl7.org/CodeSystem/v2-0203', 'code': 'MR'}]},
                             'system': SYS_MRN.get(system, f'{BASE}/id/{system.lower()}'), 'value': value})
@@ -180,6 +207,7 @@ class Store:
         code, _ = self._code(obr.get(4, 1), obr.get(4, 2), warnings, seq, 'OBR-4')
         collected = v2.parse_ts(obr.get(7))
         rid = f'r-{filler.lower()}'
+        performer = [{'display': msg.first('MSH').get(4)}] if msg.first('MSH').get(4) else None
         results, created = [], []
         for o in msg.all('OBX'):
             oid = f'o-{filler.lower()}-{o.get(1)}'
@@ -188,7 +216,8 @@ class Store:
             r = {'resourceType': 'Observation', 'id': oid, 'identifier': [{'system': SYS_FILLER, 'value': f'{filler}-{o.get(1)}'}],
                  'status': {'F': 'final', 'C': 'corrected', 'P': 'preliminary'}.get(o.get(11), 'unknown'),
                  'category': [{'coding': [{'system': 'http://terminology.hl7.org/CodeSystem/observation-category', 'code': 'laboratory'}]}],
-                 'code': ocode, 'subject': {'reference': f'Patient/{pid}'}, 'encounter': enc, 'effectiveDateTime': iso(when)}
+                 'code': ocode, 'subject': {'reference': f'Patient/{pid}'}, 'encounter': enc, 'effectiveDateTime': iso(when),
+                 'performer': performer}
             if m is None:
                 r['meta'] = {'tag': [{'system': TAGS, 'code': 'unmapped-local-code', 'display': 'Local code with no LOINC mapping'}]}
             kind = o.get(2)
@@ -204,9 +233,9 @@ class Store:
                 if len(lineage) < 30:
                     lineage.append([f'OBX-{o.get(1)}.5', note, 'Observation.valueQuantity'])
             elif kind == 'CWE':
-                r['valueCodeableConcept'] = {'coding': [{'system': SNOMED, 'code': o.get(5, 1), 'display': o.get(5, 2)}], 'text': o.get(5, 2)}
+                r['valueCodeableConcept'] = {'coding': [{'system': CODING.get(o.get(5, 3), SNOMED), 'code': o.get(5, 1), 'display': o.get(5, 2)}], 'text': o.get(5, 2)}
                 if len(lineage) < 30:
-                    lineage.append([f'OBX-{o.get(1)}.5', f'{o.get(5, 1)} {o.get(5, 2)}', 'Observation.valueCodeableConcept (SNOMED CT)'])
+                    lineage.append([f'OBX-{o.get(1)}.5', f'{o.get(5, 1)} {o.get(5, 2)}', f'Observation.valueCodeableConcept ({CODING_NAME.get(o.get(5, 3), o.get(5, 3))})'])
             else:
                 r['valueString'] = o.get(5)
             if len(lineage) < 30:
@@ -218,7 +247,7 @@ class Store:
                              'status': 'final' if obr.get(25) == 'F' else 'partial',
                              'category': [{'coding': [{'system': 'http://terminology.hl7.org/CodeSystem/v2-0074', 'code': 'LAB'}]}],
                              'code': code, 'subject': {'reference': f'Patient/{pid}'}, 'encounter': enc,
-                             'effectiveDateTime': iso(collected), 'issued': iso(v2.parse_ts(obr.get(22))) if obr.get(22) else None,
+                             'effectiveDateTime': iso(collected), 'performer': performer, 'issued': iso(v2.parse_ts(obr.get(22))) if obr.get(22) else None,
                              'result': results}
         lineage[3:3] = [['OBR-3', filler, 'DiagnosticReport.identifier'], ['OBR-4', obr.get(4, 1), f'DiagnosticReport.code = {code["coding"][0]["code"]}'],
                         ['OBR-7', obr.get(7), 'DiagnosticReport.effectiveDateTime']]
@@ -243,9 +272,11 @@ class Store:
     # ── output ───────────────────────────────────────────────────────────
     def export(self) -> dict[str, list[dict]]:
         def clean(r: dict) -> dict:
-            return {k: v for k, v in r.items() if not k.startswith('_') and v is not None}
+            out = {k: v for k, v in r.items() if not k.startswith('_') and v is not None}
+            text = narrative(out)
+            return {'resourceType': out.pop('resourceType'), 'id': out.pop('id'), 'text': text, **out}
         return {
-            'Patient': [self._patient_resource(p) for p in sorted(self.patients)],
+            'Patient': [clean(self._patient_resource(p)) for p in sorted(self.patients)],
             'Encounter': [clean(e) for _, e in sorted(self.encounters.items())],
             'DiagnosticReport': [clean(r) for _, r in sorted(self.reports.items())],
             'Observation': [clean(o) for _, o in sorted(self.observations.items())],

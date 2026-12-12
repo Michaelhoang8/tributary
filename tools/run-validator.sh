@@ -7,7 +7,7 @@ SHA256=ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37
 V=build/validator
 mkdir -p "$V"
 JAR="$V/validator_cli.jar"
-if ! echo "$SHA256  $JAR" | sha256sum -c --status 2>/dev/null; then
+if [ ! -f "$JAR" ] || ! echo "$SHA256  $JAR" | sha256sum -c --status; then
   curl -sSL --retry 3 -o "$JAR" "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/$VERSION/validator_cli.jar"
   echo "$SHA256  $JAR" | sha256sum -c --quiet
 fi
@@ -16,7 +16,7 @@ rm -f "$V/outcome.json"
 
 run() {
   # The validator exits non-zero when it finds errors; the summary step decides what that means.
-  java -Xmx5g -jar "$JAR" "$V/in" -version 4.0.1 -allow-example-urls true -output "$V/outcome.json" "$@" > "$V/log.txt" 2>&1 || true
+  java -Xmx5g -jar "$JAR" "$V/in" -version 4.0.1 -ig "$V/ig" -allow-example-urls true -output "$V/outcome.json" "$@" > "$V/log.txt" 2>&1 || true
 }
 # First choice: check codes against HL7's terminology server (LOINC, SNOMED CT, UCUM, HL7 code systems).
 timeout 30m bash -c "$(declare -f run); V=$V JAR=$JAR; run" || true

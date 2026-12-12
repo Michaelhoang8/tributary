@@ -64,6 +64,7 @@ class LabResult:
     unit: str | None = None
     code: str | None = None       # coded result: SNOMED code
     code_display: str | None = None
+    code_system: str | None = None  # coded result: usually SNOMED CT, sometimes a LOINC answer code
     text: str | None = None
 
 
@@ -151,7 +152,7 @@ def _load_bundle(t: Truth, bundle: dict) -> None:
             lr.kind, lr.value, lr.unit = 'quantity', float(r['valueQuantity']['value']), r['valueQuantity'].get('unit')
         elif 'valueCodeableConcept' in r:
             cc = r['valueCodeableConcept']['coding'][0]
-            lr.kind, lr.code, lr.code_display = 'coded', cc['code'], cc.get('display', '')
+            lr.kind, lr.code, lr.code_display, lr.code_system = 'coded', cc['code'], cc.get('display', ''), cc.get('system')
         else:
             lr.text = r.get('valueString', '')
         t.results[oid] = lr
