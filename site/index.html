@@ -204,7 +204,7 @@ footer { padding: 60px 0 48px; font-size: 14px; color: var(--ink-2); }
     <div class="about">
       <div><h3>The source records</h3><p>98 synthetic people from Synthea's published sample data (FHIR R4, November 2026), plus 9 generated look-alikes (twins, a junior with his father's name, strangers sharing a name and birthday) to make patient matching hard. Two years of visits, lab results and vaccinations.</p></div>
       <div><h3>The feed</h3><p>Three simulated systems turn those records into HL7 v2.5.1 messages, each with its own record numbers and habits: SI units and upper-case names at the lab, nicknames and old addresses at the pharmacy, duplicate registrations at the front desk. A seeded fault injector adds resends and broken messages.</p></div>
-      <div><h3>The engine</h3><ul><li>Structural checks and ACK / NAK per message</li><li>Resend detection by sender and control ID</li><li>A scored master patient index with a human review band</li><li>Local lab codes to LOINC, SI to conventional units</li><li>FHIR R4 output, checked against the R4 models</li></ul></div>
+      <div><h3>The engine</h3><ul><li>Structural checks and ACK / NAK per message</li><li>Resend detection by sender and control ID</li><li>A scored master patient index with a human review band</li><li>Local lab codes to LOINC, SI to conventional units</li><li>FHIR R4 output, checked by HL7's official validator on every build</li></ul></div>
     </div>
     <p class="sub" style="margin-top:22px">Download the output as FHIR NDJSON: <a href="fhir/Patient.ndjson">Patient</a>, <a href="fhir/Encounter.ndjson">Encounter</a>, <a href="fhir/DiagnosticReport.ndjson">DiagnosticReport</a>, <a href="fhir/Observation.ndjson">Observation</a>, <a href="fhir/Immunization.ndjson">Immunization</a>. All people here are synthetic.</p>
   </section>
@@ -494,8 +494,19 @@ function scorecard() {
       ${meter('Reached the record', im.delivered, im['in truth'])}
       ${meter('Right vaccine, date and person', im['fully correct'], im.delivered)}</div>
     <div><h3>FHIR</h3>
-      ${meter('Resources valid against the R4 models', C.validation.checked - C.validation.invalid, C.validation.checked)}
-      <p class="note">Checked with ${esc(C.validation.validator)}. This checks structure, data types and required fields, not terminology bindings or profiles.</p></div>`;
+      ${hl7()}
+      ${meter('Valid against the R4 models in Python', C.validation.checked - C.validation.invalid, C.validation.checked)}
+      <p class="note">A second, quicker check with ${esc(C.validation.validator)} runs inside the engine on every build.</p></div>`;
+}
+
+function hl7() {
+  const v = C.hl7_validator;
+  if (!v) return '<p class="note">HL7 validator results appear here after the CI run.</p>';
+  const sev = { fatal: 'error', error: 'error', warning: 'warning', information: 'note' };
+  const rows = v.groups.slice(0, 12).map((g) => `<li><b>${fmt(g.count)}×</b> ${esc(sev[g.severity] || g.severity)}: ${esc(g.message)}</li>`).join('');
+  return `<div class="meter"><span>HL7 FHIR Validator: errors</span><span class="v"><b>${fmt(v.errors)}</b> across ${fmt(v.resources)} resources</span></div>
+    <p class="note">${esc(v.validator)}, over ${v.bundles} patient bundles. Terminology: ${esc(v.terminology)}. ${fmt(v.warnings)} warnings and ${fmt(v.information)} notes.</p>
+    ${rows ? `<details class="json"><summary>Most common findings</summary><ul class="list" style="font-size:14px">${rows}</ul></details>` : ''}`;
 }
 
 /* ── rebuilt charts ──────────────────────────────────── */

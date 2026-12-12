@@ -15,6 +15,10 @@ checks = {
     'every FHIR resource is valid': summary['fhir_invalid'] == 0,
     'at least 98% of delivered lab results fully correct': labs['fully correct'] / labs['delivered'] >= 0.98,
 }
+vs = b / 'validator' / 'summary.json'
+if vs.exists():
+    v = json.loads(vs.read_text())
+    checks[f"HL7 validator finds no errors ({v['errors']} errors, {v['warnings']} warnings)"] = v['errors'] == 0
 for name, ok in checks.items():
     print(('ok    ' if ok else 'FAIL  ') + name)
 sys.exit(0 if all(checks.values()) else 1)

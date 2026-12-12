@@ -13,6 +13,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,8 +27,26 @@ jobs:
         run: python -m pytest -q tests
       - name: Simulate the feed, run the engine, score it, build the console data
         run: python -m tributary all
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: HL7 FHIR Validator (pinned 7.0.10, checksum verified) over every resource
+        run: tools/run-validator.sh
+      - name: Add the validator's findings to the console data
+        run: python -m tributary site
       - name: Quality gate
         run: python tools/check.py
+      - name: Keep the validator's full output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hl7-validator
+          path: |
+            build/validator/outcome.json
+            build/validator/summary.json
+            build/validator/log.txt
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

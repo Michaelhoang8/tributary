@@ -126,6 +126,7 @@ def build(root: Path, site: Path) -> dict:
         'gaps': json.loads((b / 'out' / 'gaps.json').read_text()),
         'review': review, 'merges': merges, 'validation': json.loads((b / 'out' / 'validation.json').read_text()),
         'examples': examples, 'people': people,
+        'hl7_validator': json.loads((b / 'validator' / 'summary.json').read_text()) if (b / 'validator' / 'summary.json').exists() else None,
     }
     (site / 'data').mkdir(parents=True, exist_ok=True)
     (site / 'data' / 'console.json').write_text(json.dumps(console, separators=(',', ':')))
