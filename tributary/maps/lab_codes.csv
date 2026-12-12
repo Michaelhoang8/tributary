@@ -1,0 +1,126 @@
+local_code,loinc,loinc_display,sent_unit,unit,factor
+LVEF,10230-1,Left ventricular Ejection fraction,%,%,1
+GSC-S,10834-0,Globulin [Mass/volume] in Serum by calculation,g/dL,g/dL,1
+EAUS-U,13945-1,Erythrocytes [#/area] in Urine sediment by Microscopy high power field,/[HPF],/[HPF],1
+BVB,14627-4,Bicarbonate [Moles/volume] in Venous blood,mmol/L,mmol/L,1
+MCRU-U,14959-1,Microalbumin/Creatinine [Mass Ratio] in Urine,mg/g,mg/g,1
+AAEA-S,1742-6,Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma,U/L,U/L,1
+ASP-S,1751-7,Albumin [Mass/volume] in Serum or Plasma,g/dL,g/dL,1
+CSP-S,17861-6,Calcium [Mass/volume] in Serum or Plasma,mmol/L,mg/dL,4.008
+CLSP-S,18262-6,Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay,mmol/L,mg/dL,38.67
+MSP-S,19123-9,Magnesium [Mass/volume] in Serum or Plasma,mg/dL,mg/dL,1
+AAEA2-S,1920-8,Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma,U/L,U/L,1
+BAB,1960-4,Bicarbonate [Moles/volume] in Arterial blood,mmol/L,mmol/L,1
+BSP-S,1975-2,Bilirubin.total [Mass/volume] in Serum or Plasma,mg/dL,mg/dL,1
+CDPP,2019-8,Carbon dioxide [Partial pressure] in Arterial blood,mm[Hg],mm[Hg],1
+CDPP2,2021-4,Carbon dioxide [Partial pressure] in Venous blood,mm[Hg],mm[Hg],1
+CDTV,2027-1,"Carbon dioxide, total [Moles/volume] in Venous blood",mmol/L,mmol/L,1
+CDTS-S,2028-9,"Carbon dioxide, total [Moles/volume] in Serum or Plasma",mmol/L,mmol/L,1
+PU-U,20454-5,Protein [Presence] in Urine by Test strip,,,1
+BU-U,20505-4,Bilirubin.total [Mass/volume] in Urine by Test strip,mg/dL,mg/dL,1
+CDTB-B,20565-8,"Carbon dioxide, total [Moles/volume] in Blood",mmol/L,mmol/L,1
+HFBC-B,20570-8,Hematocrit [Volume Fraction] of Blood by calculation,%,%,1
+CB-B,2069-3,Chloride [Moles/volume] in Blood,mmol/L,mmol/L,1
+CSP2-S,2075-0,Chloride [Moles/volume] in Serum or Plasma,mmol/L,mmol/L,1
+CHSP-S,2085-9,Cholesterol in HDL [Mass/volume] in Serum or Plasma,mmol/L,mg/dL,38.67
+CSP3-S,2093-3,Cholesterol [Mass/volume] in Serum or Plasma,mmol/L,mg/dL,38.67
+MB-B,21377-7,Magnesium [Mass/volume] in Blood,mg/dL,mg/dL,1
+CSP4-S,2160-0,Creatinine [Mass/volume] in Serum or Plasma,umol/L,mg/dL,0.0113097
+GB-B,2339-0,Glucose [Mass/volume] in Blood,mmol/L,mg/dL,18.016
+GSP-S,2345-7,Glucose [Mass/volume] in Serum or Plasma,mmol/L,mg/dL,18.016
+CUSL-U,24124-0,Casts [Presence] in Urine sediment by Light microscopy,,,1
+BMPS-S,24321-2,Basic metabolic 2000 panel - Serum or Plasma,,,1
+CMPS-S,24323-8,Comprehensive metabolic 2000 panel - Serum or Plasma,,,1
+GPVB,24339-4,Gas panel - Venous blood,,,1
+UCPU-U,24356-8,Urinalysis complete panel - Urine,,,1
+UMPU-U,24357-6,Urinalysis macro (dipstick) panel - Urine,,,1
+KU-U,2514-8,Ketones [Presence] in Urine by Test strip,,,1
+GU-U,25428-4,Glucose [Presence] in Urine by Test strip,,,1
+TSP-S,2571-8,Triglyceride [Mass/volume] in Serum or Plasma,mmol/L,mg/dL,88.57
+OPPA,2703-7,Oxygen [Partial pressure] in Arterial blood,mm[Hg],mm[Hg],1
+OPPV,2705-2,Oxygen [Partial pressure] in Venous blood,mm[Hg],mm[Hg],1
+PAB,2744-1,pH of Arterial blood,[pH],[pH],1
+PVB,2746-6,pH of Venous blood,[pH],[pH],1
+PSP-S,2777-1,Phosphate [Mass/volume] in Serum or Plasma,mg/dL,mg/dL,1
+PSP2-S,2823-3,Potassium [Moles/volume] in Serum or Plasma,mmol/L,mmol/L,1
+PSP3-S,2885-2,Protein [Mass/volume] in Serum or Plasma,g/dL,g/dL,1
+SB-B,2947-0,Sodium [Moles/volume] in Blood,mmol/L,mmol/L,1
+SSP-S,2951-2,Sodium [Moles/volume] in Serum or Plasma,mmol/L,mmol/L,1
+TUSP-S,3016-3,Thyrotropin [Units/volume] in Serum or Plasma,m[IU]/L,m[IU]/L,1
+UNSP-S,3094-0,Urea nitrogen [Mass/volume] in Serum or Plasma,mmol/L,mg/dL,2.801
+ABCA-B,3173-2,aPTT in Blood by Coagulation assay,s,s,1
+ACTB-B,3184-9,Activated clotting time (ACT) of Blood by Coagulation assay,s,s,1
+CU-U,32167-9,Clarity of Urine,,,1
+PDWE-B,32207-3,Platelet distribution width [Entitic volume] in Blood by Automated count,fL,fL,1
+PEMB-B,32623-1,Platelet [Entitic mean volume] in Blood by Automated count,fL,fL,1
+GFRR-S,33914-3,Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M,mL/min/{1.73_m2},mL/min/{1.73_m2},1
+PPPP,34528-0,PT panel - Platelet poor plasma by Coagulation assay,,,1
+OU-U,34533-0,Odor of Urine,,,1
+CB2-B,38483-4,Creatinine [Mass/volume] in Blood,umol/L,mg/dL,0.0113097
+HFBA-B,4544-3,Hematocrit [Volume Fraction] of Blood by Automated count,%,%,1
+HAHB-B,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,%,%,1
+CB3-B,49765-1,Calcium [Mass/volume] in Blood,mmol/L,mg/dL,4.008
+BMPB-B,51990-0,Basic metabolic panel - Blood,,,1
+HFTP,55405-5,Heart failure tracking panel,,,1
+ADPB-B,57023-4,Auto Differential panel - Blood,,,1
+AU-U,5767-9,Appearance of Urine,,,1
+BAUS-U,5769-5,Bacteria [#/area] in Urine sediment by Microscopy high power field,,,1
+LPWD-S,57698-3,Lipid panel with direct LDL - Serum or Plasma,,,1
+BU2-U,5770-3,Bilirubin.total [Presence] in Urine by Test strip,,,1
+CU2-U,5778-6,Color of Urine,,,1
+ECAU-U,5787-7,Epithelial cells [#/area] in Urine sediment by Microscopy high power field,/[HPF],/[HPF],1
+GU2-U,5792-7,Glucose [Mass/volume] in Urine by Test strip,mg/dL,mg/dL,1
+HU-U,5794-3,Hemoglobin [Presence] in Urine by Test strip,,,1
+KU2-U,5797-6,Ketones [Mass/volume] in Urine by Test strip,mg/dL,mg/dL,1
+LEU-U,5799-2,Leukocyte esterase [Presence] in Urine by Test strip,,,1
+NU-U,5802-4,Nitrite [Presence] in Urine by Test strip,,,1
+PU2-U,5803-2,pH of Urine by Test strip,pH,pH,1
+PU3-U,5804-0,Protein [Mass/volume] in Urine by Test strip,mg/dL,mg/dL,1
+SGU-U,5811-5,Specific gravity of Urine by Test strip,{nominal},{nominal},1
+LAUS-U,5821-4,Leukocytes [#/area] in Urine sediment by Microscopy high power field,/[HPF],/[HPF],1
+CPBA-B,58410-2,CBC panel - Blood by Automated count,,,1
+PT,5902-2,Prothrombin time (PT),s,s,1
+MLBA-B,5905-5,Monocytes/Leukocytes in Blood by Automated count,%,%,1
+CHIA-S,6075-6,Cladosporium herbarum IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+CIAU-S,6082-2,Codfish IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+CRIA-S,6085-5,Common Ragweed IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+AHDM-S,6095-4,American house dust mite IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+EWIA-S,6106-9,Egg white IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+LIAU-S,6158-0,Latex IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+WOIA-S,6189-5,White oak IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+PIAU-S,6206-7,Peanut IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+SIAU-S,6246-3,Shrimp IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+SIAU2-S,6248-9,Soybean IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+WIAU-S,6273-7,Walnut IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+WIAU2-S,6276-0,Wheat IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+PB-B,6298-4,Potassium [Moles/volume] in Blood,mmol/L,mmol/L,1
+UNB-B,6299-2,Urea nitrogen [Mass/volume] in Blood,mmol/L,mg/dL,2.801
+BIUC-U,630-4,Bacteria identified in Urine by Culture,,,1
+IPPP,6301-6,INR in Platelet poor plasma by Coagulation assay,{INR},{INR},1
+DAPU-U,65750-2,Drugs of abuse 5 panel - Urine by Screen method,,,1
+LBAC-B,6690-2,Leukocytes [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+APEA-S,6768-6,Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma,U/L,U/L,1
+CDIA-S,6833-8,Cat dander IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+HBIA-S,6844-5,Honey bee IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+BBAC-B,704-7,Basophils [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+BLBA-B,706-2,Basophils/Leukocytes in Blood by Automated count,%,%,1
+EBAC-B,711-2,Eosinophils [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+ELBA-B,713-8,Eosinophils/Leukocytes in Blood by Automated count,%,%,1
+HB-B,718-7,Hemoglobin [Mass/volume] in Blood,g/dL,g/dL,1
+CMIA-S,7258-7,Cow milk IgE Ab [Units/volume] in Serum,kU/L,kU/L,1
+LBAC2-B,731-0,Lymphocytes [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+LLBA-B,736-9,Lymphocytes/Leukocytes in Blood by Automated count,%,%,1
+MBAC-B,742-7,Monocytes [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+NBAC-B,751-8,Neutrophils [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+NLBA-B,770-8,Neutrophils/Leukocytes in Blood by Automated count,%,%,1
+PBAC-B,777-3,Platelets [#/volume] in Blood by Automated count,10*3/uL,10*3/uL,1
+MEAC,785-6,MCH [Entitic mass] by Automated count,pg,pg,1
+MERB-B,786-4,MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count,g/dL,g/dL,1
+MEMR-B,787-2,MCV [Entitic mean volume] in Red Blood Cells by Automated count,fL,fL,1
+EDBA-B,788-0,Erythrocyte [DistWidth] in Blood by Automated count,fL,fL,1
+EBAC2-B,789-8,Erythrocytes [#/volume] in Blood by Automated count,10*6/uL,10*6/uL,1
+MUSL-U,8247-9,Mucus [Presence] in Urine sediment by Light microscopy,,,1
+FCN,88020-3,Functional capacity NYHA,,,1
+TIPS-S,89577-1,Troponin I.cardiac panel - Serum or Plasma by High sensitivity method,,,1
+TISP-S,89579-7,Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method,pg/mL,pg/mL,1
+NYHA,93124-6,New York Heart Association Functional Classification panel,,,1

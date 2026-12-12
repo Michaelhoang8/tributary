@@ -1,0 +1,147 @@
+# The first 14 messages of the simulated feed, one per block. Segments end with a carriage return on the wire;
+# they are shown here one per line.
+
+# message 1 from PASREG, arrived 2024-12-01T23:25:46+00:00
+MSH|^~\&|PASREG|NORTHGATE HEALTH|TRIBUTARY|HIE|20241201232250+0000||ADT^A04^ADT_A01|PAS00000001|P|2.5.1
+EVN|A04|20241201232250+0000
+PID|1||N2762257^^^PASREG^MR~999-27-7063^^^SSA^SS||Skiles^Adolfo^Donny||19590830|M|||807 Jenkins Highlands Apt 38^^Needham^MA^02492||555-774-8505^PRN^PH|||D
+PV1|1|O|^^^RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC||||||||||||||||V53398297^^^PASREG^VN||||||||||||||||||||RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC|||||20241201232250+0000
+PV2|||162673000^General examination of patient (procedure)^SCT
+
+# message 2 from IMMSRX, arrived 2024-12-02T02:00:01+00:00
+MSH|^~\&|IMMSRX|HARBOUR COMMUNITY PHARMACY|TRIBUTARY|HIE|20241201232250+0000||VXU^V04^VXU_V04|IMM00000001|P|2.5.1
+PID|1||441039745^^^IMMSRX^MR||Skiles^Adolfo^Donny||19590830|M|||144 Birch St^^Needham^MA^02149||555-774-8505^PRN^PH
+ORC|RE||RX53263871
+RXA|0|1|20241201232250+0000|20241201232250+0000|140^Influenza, split virus, trivalent, PF^CVX|0.5|mL^mL^UCUM|||||||||||||CP
+
+# message 3 from IMMSRX, arrived 2024-12-02T02:00:02+00:00
+MSH|^~\&|IMMSRX|HARBOUR COMMUNITY PHARMACY|TRIBUTARY|HIE|20241201232250+0000||VXU^V04^VXU_V04|IMM00000002|P|2.5.1
+PID|1||441039745^^^IMMSRX^MR||Skiles^Adolfo^Donny||19590830|M|||144 Birch St^^Needham^MA^02149||555-774-8505^PRN^PH
+ORC|RE||RX51229763
+RXA|0|1|20241201232250+0000|20241201232250+0000|133^Pneumococcal conjugate PCV 13^CVX|0.5|mL^mL^UCUM|||||||||||||CP
+
+# message 4 from CLINLAB, arrived 2024-12-02T14:11:50+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241201232250+0000||ORU^R01^ORU_R01|CLI00000003|P|2.5.1
+PID|1||ML622996^^^CLINLAB^MR||SKILES^ADOLFO||19590830|M|||^^^^02492
+PV1|1|O|^^^RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC||||||||||||||||V53398297^^^PASREG^VN||||||||||||||||||||RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC|||||20241201232250+0000
+ORC|RE||L502226033
+OBR|1||L502226033|HAHB-B^Hemoglobin A1c/Hemoglobin.total in Blood^L|||20241201232250+0000|||||||||||||||20241202002250+0000|||F
+OBX|1|NM|HAHB-B^Hemoglobin A1c/Hemoglobin.total in Blood^L||6.2|%^%^UCUM|||||F|||20241201232250+0000
+
+# message 5 from PASREG, arrived 2024-12-02T16:35:09+00:00
+MSH|^~\&|PASREG|NORTHGATE HEALTH|TRIBUTARY|HIE|20241202163356+0000||ADT^A04^ADT_A01|PAS00000002|P|2.5.1
+EVN|A04|20241202163356+0000
+PID|1||N4937339^^^PASREG^MR~999-77-2542^^^SSA^SS||Kuhic^Numbers^Eugene||20170508|F|||484 Beier Village^^Gloucester^MA^01930||555-531-4848^PRN^PH|||S
+PV1|1|O|^^^NORTH SHORE MEDICAL CENTER INC||||||||||||||||V84616693^^^PASREG^VN||||||||||||||||||||NORTH SHORE MEDICAL CENTER INC|||||20240231163356+0000
+PV2|||185345009^Encounter for symptom (procedure)^SCT
+
+# message 6 from PASREG, arrived 2024-12-02T17:04:27+00:00
+MSH|^~\&|PASREG|NORTHGATE HEALTH|TRIBUTARY|HIE|20241202170326+0000||ADT^A04^ADT_A01|PAS00000003|P|2.5.1
+EVN|A04|20241202170326+0000
+PID|1||N6889243^^^PASREG^MR||Stracke^Milford||19711122|M|||272 Schroeder Spur Apt 97^^Billerica^MA^00000||555-424-5882^PRN^PH|||M
+PV1|1|O|^^^TEWKSBURY HOSPITAL||||||||||||||||V84199721^^^PASREG^VN||||||||||||||||||||TEWKSBURY HOSPITAL|||||20241202170326+0000
+PV2|||185349003^Encounter for check up (procedure)^SCT
+
+# message 7 from CLINLAB, arrived 2024-12-02T18:55:26+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241202170326+0000||ORU^R01^ORU_R01|CLI00000004|P|2.5.1
+PID|1||ML492167^^^CLINLAB^MR||STRACKE^MILFORD||19711122|M|||^^^^00000
+PV1|1|O|^^^TEWKSBURY HOSPITAL||||||||||||||||V84199721^^^PASREG^VN||||||||||||||||||||TEWKSBURY HOSPITAL|||||20241202170326+0000
+ORC|RE||L685432213
+OBR|1||L685432213|BMPS-S^Basic metabolic 2000 panel - Serum or Plasma^L|||20241202170326+0000|||||||||||||||20241202180326+0000|||F
+OBX|1|NM|GSP-S^Glucose [Mass/volume] in Serum or Plasma^L||3.7|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|2|NM|UNSP-S^Urea nitrogen [Mass/volume] in Serum or Plasma^L||5.3|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|3|NM|CSP4-S^Creatinine [Mass/volume] in Serum or Plasma^L||182|umol/L^umol/L^UCUM|||||F|||20241202170326+0000
+OBX|4|NM|CSP-S^Calcium [Mass/volume] in Serum or Plasma^L||2.48|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|5|NM|SSP-S^Sodium [Moles/volume] in Serum or Plasma^L||138.72|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|6|NM|PSP2-S^Potassium [Moles/volume] in Serum or Plasma^L||4.43|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|7|NM|CSP2-S^Chloride [Moles/volume] in Serum or Plasma^L||101.71|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|8|NM|CDTS-S^Carbon dioxide, total [Moles/volume] in Serum or Plasma^L||21.27|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|9|NM|GFRR-S^Glomerular filtration rate [Volume Rate/Area] in Serum or Pl^L||43.48|mL/min/{1.73_m2}^mL/min/{1.73_m2}^UCUM|||||F|||20241202170326+0000
+
+# message 8 from CLINLAB, arrived 2024-12-02T22:40:50+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241201232250+0000||ORU^R01^ORU_R01|CLI00000002|P|2.5.1
+PID|1||ML622996^^^CLINLAB^MR||SKILES^ADOLFO||19590830|M|||^^^^02492
+PV1|1|O|^^^RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC||||||||||||||||V53398297^^^PASREG^VN||||||||||||||||||||RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC|||||20241201232250+0000
+ORC|RE||L472671377
+OBR|1||L472671377|LPWD-S^Lipid panel with direct LDL - Serum or Plasma^L|||20241201232250+0000|||||||||||||||20241202002250+0000|||F
+OBX|1|NM|CSP3-S^Cholesterol [Mass/volume] in Serum or Plasma^L||4.58|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|2|NM|TSP-S^Triglyceride [Mass/volume] in Serum or Plasma^L||1.25|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|3|NM|CLSP-S^Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direc^L||2.90|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|4|NM|CHSP-S^Cholesterol in HDL [Mass/volume] in Serum or Plasma^L||1.10|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+
+# message 9 from CLINLAB, arrived 2024-12-03T05:08:50+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241201232250+0000||ORU^R01^ORU_R01|CLI00000001|P|2.5.1
+PID|1||ML622996^^^CLINLAB^MR||SKILES^ADOLFO||19590830|M|||^^^^02492
+PV1|1|O|^^^RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC||||||||||||||||V53398297^^^PASREG^VN||||||||||||||||||||RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC|||||20241201232250+0000
+ORC|RE||L952733720
+OBR|1||L952733720|BMPB-B^Basic metabolic panel - Blood^L|||20241201232250+0000|||||||||||||||20241202002250+0000|||F
+OBX|1|NM|GB-B^Glucose [Mass/volume] in Blood^L||4.1|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|2|NM|UNB-B^Urea nitrogen [Mass/volume] in Blood^L||3.3|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|3|NM|CB2-B^Creatinine [Mass/volume] in Blood^L||94|umol/L^umol/L^UCUM|||||F|||20241201232250+0000
+OBX|4|NM|CB3-B^Calcium [Mass/volume] in Blood^L||2.16|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|5|NM|SB-B^Sodium [Moles/volume] in Blood^L||136.49|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|6|NM|PB-B^Potassium [Moles/volume] in Blood^L||4.54|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|7|NM|CB-B^Chloride [Moles/volume] in Blood^L||102.13|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+OBX|8|NM|CDTB-B^Carbon dioxide, total [Moles/volume] in Blood^L||28.62|mmol/L^mmol/L^UCUM|||||F|||20241201232250+0000
+
+# message 10 from CLINLAB, arrived 2024-12-03T07:18:26+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241202170326+0000||ORU^R01^ORU_R01|CLI00000007|P|2.5.1
+PV1|1|O|^^^TEWKSBURY HOSPITAL||||||||||||||||V84199721^^^PASREG^VN||||||||||||||||||||TEWKSBURY HOSPITAL|||||20241202170326+0000
+ORC|RE||L106132216
+OBR|1||L106132216|HAHB-B^Hemoglobin A1c/Hemoglobin.total in Blood^L|||20241202170326+0000|||||||||||||||20241202180326+0000|||F
+OBX|1|NM|HAHB-B^Hemoglobin A1c/Hemoglobin.total in Blood^L||3.01|%^%^UCUM|||||F|||20241202170326+0000
+
+# message 11 from CLINLAB, arrived 2024-12-03T09:35:26+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241202170326+0000||ORU^R01^ORU_R01|CLI00000005|P|2.5.1
+PID|1||ML492167^^^CLINLAB^MR||STRACKE^MILFORD||19711122|M|||^^^^00000
+PV1|1|O|^^^TEWKSBURY HOSPITAL||||||||||||||||V84199721^^^PASREG^VN||||||||||||||||||||TEWKSBURY HOSPITAL|||||20241202170326+0000
+ORC|RE||L922886411
+OBR|1||L922886411|UMPU-U^Urinalysis macro (dipstick) panel - Urine^L|||20241202170326+0000|||||||||||||||20241202180326+0000|||F
+OBX|1|CWE|AU-U^Appearance of Urine^L||7766007^Cloudy urine (finding)^SCT||||||F|||20241202170326+0000
+OBX|2|CWE|OU-U^Odor of Urine^L||167248002^Urine smell ammoniacal (finding)^SCT||||||F|||20241202170326+0000
+OBX|3|CWE|CU-U^Clarity of Urine^L||300828005^Translucent (qualifier value)^SCT||||||F|||20241202170326+0000
+OBX|4|CWE|CU2-U^Color of Urine^L||371254008^Brown color (qualifier value)^SCT||||||F|||20241202170326+0000
+OBX|5|NM|GU2-U^Glucose [Mass/volume] in Urine by Test strip^L||0.94|mg/dL^mg/dL^UCUM|||||F|||20241202170326+0000
+OBX|6|CWE|GU-U^Glucose [Presence] in Urine by Test strip^L||167265006^Urine glucose test = ++ (finding)^SCT||||||F|||20241202170326+0000
+OBX|7|NM|BU-U^Bilirubin.total [Mass/volume] in Urine by Test strip^L||1.1|mg/dL^mg/dL^UCUM|||||F|||20241202170326+0000
+OBX|8|CWE|BU2-U^Bilirubin.total [Presence] in Urine by Test strip^L||275778006^Finding of bilirubin in urine (finding)^SCT||||||F|||20241202170326+0000
+OBX|9|NM|KU2-U^Ketones [Mass/volume] in Urine by Test strip^L||19.13|mg/dL^mg/dL^UCUM|||||F|||20241202170326+0000
+OBX|10|CWE|KU-U^Ketones [Presence] in Urine by Test strip^L||167290008^Urine ketone test = ++ (finding)^SCT||||||F|||20241202170326+0000
+OBX|11|NM|SGU-U^Specific gravity of Urine by Test strip^L||1.02|{nominal}^{nominal}^UCUM|||||F|||20241202170326+0000
+OBX|12|NM|PU2-U^pH of Urine by Test strip^L||5.09|pH^pH^UCUM|||||F|||20241202170326+0000
+OBX|13|NM|PU3-U^Protein [Mass/volume] in Urine by Test strip^L||266.09|mg/dL^mg/dL^UCUM|||||F|||20241202170326+0000
+OBX|14|CWE|PU-U^Protein [Presence] in Urine by Test strip^L||167276005^Urine protein test = ++ (finding)^SCT||||||F|||20241202170326+0000
+OBX|15|CWE|NU-U^Nitrite [Presence] in Urine by Test strip^L||314138001^Nitrite not detected in urine (finding)^SCT||||||F|||20241202170326+0000
+OBX|16|CWE|HU-U^Hemoglobin [Presence] in Urine by Test strip^L||167297006^Blood not detected in urine (finding)^SCT||||||F|||20241202170326+0000
+OBX|17|CWE|LEU-U^Leukocyte esterase [Presence] in Urine by Test strip^L||394717006^Urine leukocytes not detected (finding)^SCT||||||F|||20241202170326+0000
+
+# message 12 from CLINLAB, arrived 2024-12-03T15:02:26+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241202170326+0000||ORU^R01^ORU_R01|CLI00000008|P|2.5.1
+PID|1||ML492167^^^CLINLAB^MR||STRACKE^MILFORD||19711122|M|||^^^^00000
+PV1|1|O|^^^TEWKSBURY HOSPITAL||||||||||||||||V84199721^^^PASREG^VN||||||||||||||||||||TEWKSBURY HOSPITAL|||||20241202170326+0000
+ORC|RE||L287654138
+OBR|1||L287654138|GFRR-S^Glomerular filtration rate [Volume Rate/Area] in Serum or Pl^L|||20241202170326+0000|||||||||||||||20241202180326+0000|||F
+OBX|1|NM|GFRR-S^Glomerular filtration rate [Volume Rate/Area] in Serum or Pl^L||19.08|mL/min/{1.73_m2}^mL/min/{1.73_m2}^UCUM|||||F|||20241202170326+0000
+
+# message 13 from CLINLAB, arrived 2024-12-03T22:44:26+00:00
+MSH|^~\&|CLINLAB|MERIDIAN REFERENCE LAB|TRIBUTARY|HIE|20241202170326+0000||ORU^R01^ORU_R01|CLI00000006|P|2.5.1
+PID|1||ML492167^^^CLINLAB^MR||STRACKE^MILFORD||19711122|M|||^^^^00000
+PV1|1|O|^^^TEWKSBURY HOSPITAL||||||||||||||||V84199721^^^PASREG^VN||||||||||||||||||||TEWKSBURY HOSPITAL|||||20241202170326+0000
+ORC|RE||L743635204
+OBR|1||L743635204|BMPB-B^Basic metabolic panel - Blood^L|||20241202170326+0000|||||||||||||||20241202180326+0000|||F
+OBX|1|NM|GB-B^Glucose [Mass/volume] in Blood^L|||mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|2|NM|UNB-B^Urea nitrogen [Mass/volume] in Blood^L||5.3|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|3|NM|CB2-B^Creatinine [Mass/volume] in Blood^L||499|umol/L^umol/L^UCUM|||||F|||20241202170326+0000
+OBX|4|NM|CB3-B^Calcium [Mass/volume] in Blood^L||2.48|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|5|NM|SB-B^Sodium [Moles/volume] in Blood^L||138.72|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|6|NM|PB-B^Potassium [Moles/volume] in Blood^L||4.43|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|7|NM|CB-B^Chloride [Moles/volume] in Blood^L||101.71|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+OBX|8|NM|CDTB-B^Carbon dioxide, total [Moles/volume] in Blood^L||21.27|mmol/L^mmol/L^UCUM|||||F|||20241202170326+0000
+
+# message 14 from PASREG, arrived 2024-12-04T20:55:16+00:00
+MSH|^~\&|PASREG|NORTHGATE HEALTH|TRIBUTARY|HIE|20241204205436+0000||ADT^A04^ADT_A01|PAS00000004|P|2.5.1
+EVN|A04|20241204205436+0000
+PID|1||N7989989^^^PASREG^MR||Kilback^Maclom||20100417|M|||583 Kassulke Avenue^^Lowell^MA^01854||555-418-4246^PRN^PH|||S
+PV1|1|O|^^^THE LOWELL GENERAL HOSPITAL||||||||||||||||V70311048^^^PASREG^VN||||||||||||||||||||THE LOWELL GENERAL HOSPITAL|||||20241204205436+0000
+PV2|||371883000^Outpatient procedure (procedure)^SCT
+

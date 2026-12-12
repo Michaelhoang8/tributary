@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tributary · three hospital systems, one FHIR record</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 6C12 6 12 16 20 16M2 26C12 26 12 16 20 16H30' stroke='%232B6F92' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<meta name="description" content="A working HL7 v2 to FHIR R4 interface engine, measured against the synthetic patient records its messages came from.">
+<style>
+@font-face { font-family: Literata; src: url(fonts/literata.woff2) format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Literata; src: url(fonts/literata-italic.woff2) format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Public Sans'; src: url(fonts/public-sans.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root {
+  --survey: #E5EAE5;  --plate: #F4F6F3;  --rule: #C9D2CC;
+  --ink: #182A2A;  --ink-2: #4A5C5A;  --water: #2B6F92;
+  --reg: #B5791A;  --lab: #6D4AA8;  --rx: #0B8C6B;
+  --sent-back: #B3412E;  --twice: #66737C;  --ok: #2E7A46;
+}
+* { box-sizing: border-box; }
+html { background: var(--survey); color: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; }
+body { margin: 0; font-size: 17px; line-height: 1.6; }
+a { color: var(--water); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3, .serif { font-family: Literata, Georgia, serif; }
+code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+/* ── masthead + map ───────────────────────────────────── */
+header { padding: 34px 0 0; }
+.top { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+h1 { margin: 0; font-size: clamp(52px, 8vw, 104px); line-height: .9; font-weight: 500; font-style: italic; letter-spacing: -.015em; font-variation-settings: 'opsz' 72; }
+.facts { text-align: right; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.facts b { color: var(--ink); font-weight: 650; }
+.lede { max-width: 64ch; margin: 18px 0 0; font-size: 19px; line-height: 1.55; }
+.map { position: relative; margin-top: 22px; }
+.map svg, .map canvas { display: block; width: 100%; height: auto; }
+.map canvas { position: absolute; inset: 0; pointer-events: none; }
+.map .contour { fill: none; stroke: #D3DCD6; stroke-width: 1; }
+.map .bank { fill: none; stroke-linecap: round; }
+.map .label { font-family: Literata, serif; font-style: italic; font-size: 19px; fill: var(--ink); }
+.map .label.small { font-size: 15px; fill: var(--ink-2); }
+.map .count { font-family: 'Public Sans', sans-serif; font-size: 15px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.map .count.big { font-size: 26px; font-weight: 700; }
+.map .basin { fill: var(--plate); stroke: var(--rule); stroke-width: 1.2; }
+.map .engine { fill: var(--ink); }
+.map .engine-t { font-family: 'Public Sans', sans-serif; font-size: 13px; font-weight: 650; fill: var(--plate); letter-spacing: .02em; }
+.mapbar { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 0 0; border-top: 1px solid var(--rule); margin-top: 6px; font-size: 15px; color: var(--ink-2); }
+.mapbar button { font: inherit; font-weight: 600; color: var(--plate); background: var(--ink); border: 0; border-radius: 999px; padding: 7px 18px; cursor: pointer; }
+.mapbar .date { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; min-width: 11ch; }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* ── sections ─────────────────────────────────────────── */
+section { padding: 70px 0 0; }
+h2 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; font-weight: 520; font-variation-settings: 'opsz' 48; }
+.sub { margin: 0 0 24px; max-width: 68ch; color: var(--ink-2); }
+
+/* inspector */
+.inspect { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 26px; align-items: start; }
+.picks h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.picks h3 + ul { margin-bottom: 20px; }
+.picks ul { list-style: none; margin: 0; padding: 0; }
+.picks button { width: 100%; text-align: left; font: inherit; font-size: 15px; line-height: 1.35; color: var(--ink); background: transparent; border: 0; border-left: 3px solid transparent; padding: 7px 10px; cursor: pointer; border-radius: 0 4px 4px 0; }
+.picks button:hover { background: var(--plate); }
+.picks button[aria-pressed="true"] { background: var(--plate); border-left-color: var(--water); font-weight: 600; }
+.panel { background: var(--plate); border-radius: 8px; padding: 24px 26px 26px; }
+.panel h3 { margin: 0; font-size: 28px; font-weight: 540; line-height: 1.15; }
+.panel .why { margin: 8px 0 14px; max-width: 70ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); margin-bottom: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--ink); }
+.cols2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.boxlabel { font-size: 14px; font-weight: 650; margin: 0 0 6px; }
+pre.hl7 { margin: 0; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 330px; overflow: auto; }
+pre.hl7 .seg { font-weight: 700; }
+pre.hl7 .f { border-radius: 2px; }
+pre.hl7 .f.lit { background: #FCE7B6; box-shadow: 0 0 0 1px #E2B54E; }
+pre.hl7 .sep { color: #93A39F; }
+table.lin { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.lin td { padding: 6px 8px 6px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+table.lin tr:hover td { background: #FCF3DC; }
+table.lin td:first-child { white-space: nowrap; width: 110px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+table.lin td:nth-child(2) { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; overflow-wrap: anywhere; width: 44%; }
+.reason { margin: 0 0 8px; padding: 10px 12px; border-left: 3px solid var(--sent-back); background: #fff; border-radius: 0 6px 6px 0; font-size: 15px; }
+.reason b { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: var(--sent-back); margin-right: 6px; }
+.warn { border-left-color: var(--reg); }
+.warn b { color: #8A5A0C; }
+.evidence { margin: 14px 0 0; }
+.ev { display: grid; grid-template-columns: minmax(0, 1fr) 220px 44px; gap: 10px; align-items: center; font-size: 14px; padding: 3px 0; }
+.ev .bar { height: 10px; position: relative; background: linear-gradient(90deg, transparent calc(50% - .5px), var(--rule) calc(50% - .5px), var(--rule) calc(50% + .5px), transparent calc(50% + .5px)); }
+.ev .bar i { position: absolute; top: 0; height: 10px; border-radius: 2px; }
+.ev .n { text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { margin-top: 8px; font-size: 15px; }
+details.json { margin-top: 16px; }
+details.json summary { cursor: pointer; font-size: 14px; font-weight: 650; }
+details.json pre { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; font-size: 12px; line-height: 1.55; max-height: 380px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+
+/* identity */
+.idgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: 'Public Sans', sans-serif; font-size: 13px; fill: var(--ink-2); }
+.chart .lbl { font-size: 14px; fill: var(--ink); font-weight: 600; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.list li small { display: block; color: var(--ink-2); font-size: 13.5px; }
+
+/* scorecard */
+.score { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px 34px; }
+.score h3 { margin: 0 0 4px; font-size: 22px; font-weight: 560; }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 9px 0 10px; border-top: 1px solid var(--rule); font-size: 15px; }
+.meter .v { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+.meter .v b { color: var(--ink); font-weight: 650; font-size: 15px; }
+.meter .m { grid-column: 1 / -1; position: relative; height: 5px; background: #D3DBD5; border-radius: 3px; overflow: hidden; }
+.meter .m i { position: absolute; inset: 0 auto 0 0; background: var(--water); border-radius: 3px; }
+.meter small { grid-column: 1 / -1; font-size: 13.5px; color: var(--ink-2); }
+.note { font-size: 14px; color: var(--ink-2); margin: 6px 0 0; }
+
+/* chart */
+.pickrow { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 16px; }
+.pickrow select { font: inherit; font-size: 16px; padding: 7px 10px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--plate); color: var(--ink); max-width: 100%; }
+.who { font-size: 15px; color: var(--ink-2); }
+.who b { color: var(--ink); }
+.timeline svg, .spark svg { width: 100%; height: auto; display: block; overflow: visible; }
+.timeline text, .spark text { font-family: 'Public Sans', sans-serif; font-size: 12.5px; fill: var(--ink-2); }
+.sparks { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px 22px; margin-top: 14px; }
+.spark { background: var(--plate); border-radius: 6px; padding: 12px 14px 8px; }
+.spark h4 { margin: 0; font-size: 15px; font-weight: 650; }
+.spark .last { font-size: 13.5px; color: var(--ink-2); }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--plate); font-size: 13px; padding: 6px 9px; border-radius: 4px; opacity: 0; transition: opacity .1s; z-index: 9; max-width: 260px; }
+
+/* about */
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 40px; }
+.about h3 { margin: 0 0 6px; font-size: 21px; font-weight: 560; }
+.about p, .about li { font-size: 15.5px; color: var(--ink-2); }
+.about ul { padding-left: 18px; margin: 0; }
+footer { padding: 60px 0 48px; font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 1000px) {
+  .inspect, .idgrid, .cols2 { grid-template-columns: 1fr; }
+  .top { grid-template-columns: 1fr; } .facts { text-align: left; }
+}
+@media (max-width: 600px) { .wrap { padding: 0 16px; } .panel { padding: 18px; } h2 { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <h1>tributary</h1>
+    <div class="facts" id="facts">Loading the run…</div>
+  </div>
+  <p class="lede">A hospital's registration desk, its lab and a pharmacy each keep their own records and report in HL7 v2, an old pipe-delimited format. tributary is an interface engine: it checks each message, works out who the patient is, translates the local codes, and builds one FHIR R4 record per person. Every message comes from a real synthetic patient record, so every result can be scored against what it should have said.</p>
+  <div class="map" id="map"></div>
+  <div class="mapbar">
+    <button type="button" id="play">Replay</button>
+    <span class="date" id="date">–</span>
+    <span class="key"><i class="dot" style="background:var(--reg)"></i>Registration</span>
+    <span class="key"><i class="dot" style="background:var(--lab)"></i>Laboratory</span>
+    <span class="key"><i class="dot" style="background:var(--rx)"></i>Pharmacy</span>
+    <span id="tally"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-msg">
+    <h2 id="h-msg">Follow one message</h2>
+    <p class="sub">Twelve real messages from the feed, picked to show the engine's decisions. Hover a row of the trace to see which field it came from.</p>
+    <div class="inspect">
+      <nav class="picks" id="picks" aria-label="Example messages"></nav>
+      <article class="panel" id="panel" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-who">
+    <h2 id="h-who">Who is who</h2>
+    <p class="sub" id="who-sub"></p>
+    <div class="idgrid">
+      <div class="chart" id="sweep"></div>
+      <div>
+        <h3 class="serif" style="margin:0 0 4px;font-size:22px;font-weight:560">Waiting for a person to decide</h3>
+        <ul class="list" id="review"></ul>
+        <h3 class="serif" style="margin:22px 0 4px;font-size:22px;font-weight:560">Merge requests for registration</h3>
+        <ul class="list" id="merges"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-score">
+    <h2 id="h-score">Measured against the source records</h2>
+    <p class="sub">The engine never sees the original Synthea records or the list of faults that were added. The scorer compares the two afterwards.</p>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section aria-labelledby="h-chart">
+    <h2 id="h-chart">A chart rebuilt from FHIR</h2>
+    <p class="sub">Everything below is read from the engine's FHIR output: Patient, Encounter, Observation and Immunization resources.</p>
+    <div class="pickrow"><label for="person" class="who">Patient</label><select id="person"></select><span class="who" id="whoami"></span></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="sparks" id="sparks"></div>
+  </section>
+
+  <section aria-labelledby="h-about">
+    <h2 id="h-about">How it is built</h2>
+    <div class="about">
+      <div><h3>The source records</h3><p>98 synthetic people from Synthea's published sample data (FHIR R4, November 2026), plus 9 generated look-alikes (twins, a junior with his father's name, strangers sharing a name and birthday) to make patient matching hard. Two years of visits, lab results and vaccinations.</p></div>
+      <div><h3>The feed</h3><p>Three simulated systems turn those records into HL7 v2.5.1 messages, each with its own record numbers and habits: SI units and upper-case names at the lab, nicknames and old addresses at the pharmacy, duplicate registrations at the front desk. A seeded fault injector adds resends and broken messages.</p></div>
+      <div><h3>The engine</h3><ul><li>Structural checks and ACK / NAK per message</li><li>Resend detection by sender and control ID</li><li>A scored master patient index with a human review band</li><li>Local lab codes to LOINC, SI to conventional units</li><li>FHIR R4 output, checked against the R4 models</li></ul></div>
+    </div>
+    <p class="sub" style="margin-top:22px">Download the output as FHIR NDJSON: <a href="fhir/Patient.ndjson">Patient</a>, <a href="fhir/Encounter.ndjson">Encounter</a>, <a href="fhir/DiagnosticReport.ndjson">DiagnosticReport</a>, <a href="fhir/Observation.ndjson">Observation</a>, <a href="fhir/Immunization.ndjson">Immunization</a>. All people here are synthetic.</p>
+  </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (n) => Number(n).toLocaleString('en-CA');
+const COLORS = ['#B5791A', '#6D4AA8', '#0B8C6B'];
+const SYSNAME = { PASREG: 'Registration', CLINLAB: 'Laboratory', IMMSRX: 'Pharmacy' };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tip = $('#tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip() { tip.style.opacity = 0; }
+
+let C;
+fetch('data/console.json').then((r) => r.json()).then((d) => { C = d; facts(); map(); inspector(); identity(); scorecard(); charts(); });
+
+function facts() {
+  const s = C.summary;
+  const a = new Date(C.replay.start), b = new Date(C.replay.end);
+  const d = (x) => x.toLocaleDateString('en-CA', { month: 'short', year: 'numeric' });
+  $('#facts').innerHTML = `<b>${fmt(s.messages)}</b> HL7 v2 messages, ${d(a)} to ${d(b)}<br><b>${fmt(s.people)}</b> people · <b>${fmt(s.fhir_checked)}</b> FHIR resources, ${s.fhir_invalid} invalid<br>Processed in one run, every result scored`;
+  $('#foot').textContent = `tributary · feed ${s.feed_sha256} · run ${s.ran_at.slice(0, 10)}. Synthetic data only: Synthea sample records (Apache 2.0) and generated look-alikes. System names are fictional.`;
+}
+
+/* ── the map ─────────────────────────────────────────── */
+function map() {
+  const W = 1200, H = 520;
+  const counts = [0, 0, 0], out = [0, 0, 0];
+  for (const [, ch, o] of C.replay.rows) { counts[ch]++; out[o]++; }
+  const maxC = Math.max(...counts);
+  const width = (n) => 5 + 15 * Math.sqrt(n / maxC);
+  const conf = [600, 250];
+  const rivers = [
+    `M -10 76 C 160 70, 250 160, 380 190 S 540 236, ${conf[0]} ${conf[1]}`,
+    `M -10 262 C 150 274, 300 236, 430 250 S 560 251, ${conf[0]} ${conf[1]}`,
+    `M -10 430 C 170 436, 260 360, 390 332 S 540 276, ${conf[0]} ${conf[1]}`,
+  ];
+  const main = `M ${conf[0]} ${conf[1]} C 700 245, 760 275, 860 270 S 960 250, 1010 250`;
+  const drain = `M ${conf[0] + 30} ${conf[1] + 6} C 640 305, 650 370, 668 420`;
+  const eddy = `M ${conf[0] + 10} ${conf[1] - 4} C 618 196, 590 150, 560 128`;
+  const res = C.summary.resources;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${fmt(counts[0])} registration, ${fmt(counts[1])} laboratory and ${fmt(counts[2])} pharmacy messages flow into the engine; ${fmt(out[0])} accepted, ${fmt(out[1])} resends set aside, ${fmt(out[2])} sent back.">`;
+  // A few faint contour lines: survey-map texture, kept well below the content.
+  for (let i = 0; i < 3; i++) s += `<path class="contour" d="M -20 ${478 + i * 16} C 300 ${452 + i * 18}, 640 ${500 + i * 8}, 1220 ${468 + i * 14}"/>`;
+  rivers.forEach((d, i) => {
+    s += `<path id="r${i}" class="bank" d="${d}" stroke="${COLORS[i]}" stroke-opacity=".22" stroke-width="${width(counts[i]) + 10}"/>`;
+    s += `<path class="bank" d="${d}" stroke="${COLORS[i]}" stroke-opacity=".9" stroke-width="${width(counts[i]) * .45}"/>`;
+  });
+  s += `<path id="main" class="bank" d="${main}" stroke="#2B6F92" stroke-opacity=".22" stroke-width="34"/><path class="bank" d="${main}" stroke="#2B6F92" stroke-width="9"/>`;
+  s += `<path id="drain" class="bank" d="${drain}" stroke="#B3412E" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1 5"/>`;
+  s += `<path id="eddy" class="bank" d="${eddy}" stroke="#66737C" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1 5"/>`;
+  const labels = [['Registration', 'ADT admits, visits and discharges', 40, 28], ['Laboratory', 'ORU results, chemistry in SI units', 40, 214], ['Pharmacy', 'VXU vaccinations, sent nightly', 40, 478]];
+  labels.forEach(([a, b, x, y], i) => { s += `<text class="label" x="${x}" y="${y}">${a} <tspan class="label small">· ${fmt(counts[i])} messages</tspan></text><text class="label small" x="${x}" y="${y + 20}">${b}</text>`; });
+  s += `<rect class="engine" x="${conf[0] - 46}" y="${conf[1] - 17}" width="92" height="34" rx="17"/><text class="engine-t" x="${conf[0]}" y="${conf[1] + 4.5}" text-anchor="middle">engine</text>`;
+  s += `<text class="label" x="${conf[0] + 150}" y="${conf[1] - 26}">FHIR R4</text>`;
+  // reservoir
+  s += `<rect class="basin" x="1010" y="92" width="186" height="318" rx="14"/>`;
+  s += `<text class="label" x="1030" y="126">One record each</text>`;
+  [['Patient', res.Patient], ['Encounter', res.Encounter], ['DiagnosticReport', res.DiagnosticReport], ['Observation', res.Observation], ['Immunization', res.Immunization]]
+    .forEach(([k, v], i) => { s += `<text class="count big" x="1030" y="${170 + i * 50}" id="res-${k}">${fmt(v)}</text><text class="count" x="1030" y="${189 + i * 50}" style="fill:var(--ink-2);font-size:13px">${k}</text>`; });
+  s += `<rect class="basin" x="600" y="420" width="210" height="86" rx="12"/><text class="label" x="618" y="448">Sent back</text><text class="count big" x="618" y="484" id="n-rej">${fmt(out[2])}</text><text class="count" x="668" y="484" style="fill:var(--ink-2);font-size:13px">with their reasons</text>`;
+  s += `<text class="label small" x="566" y="98" text-anchor="middle">Resends set aside</text><text class="count" x="566" y="120" text-anchor="middle" id="n-dup" style="font-weight:700">${fmt(out[1])}</text>`;
+  s += `</svg><canvas id="flow"></canvas>`;
+  $('#map').innerHTML = s;
+  $('#tally').textContent = `${fmt(out[0])} accepted · ${fmt(out[1])} resends · ${fmt(out[2])} sent back`;
+  setupFlow(W, H);
+}
+
+function sample(path, n = 160) {
+  const L = path.getTotalLength(), pts = [];
+  for (let i = 0; i <= n; i++) { const p = path.getPointAtLength(L * i / n); pts.push([p.x, p.y]); }
+  return pts;
+}
+
+const CONF = [600, 250];
+function setupFlow(W, H) {
+  const svg = $('#map svg'), cv = $('#flow'), ctx = cv.getContext('2d');
+  const paths = [0, 1, 2].map((i) => sample($('#r' + i)));
+  const tail = { main: sample($('#main')), drain: sample($('#drain'), 60), eddy: sample($('#eddy'), 60) };
+  const rows = C.replay.rows, span = rows[rows.length - 1][0], t0 = new Date(C.replay.start).getTime();
+  const DUR = 26000, TRAVEL = .045; // whole feed in 26 s; each dot takes 4.5% of that to cross
+  let start = null, raf = null, done = false;
+  function size() { const r = svg.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); }
+  size(); addEventListener('resize', size);
+  function pill() {
+    const [cx, cy] = CONF;
+    ctx.fillStyle = '#182A2A'; ctx.beginPath(); ctx.roundRect(cx - 46, cy - 17, 92, 34, 17); ctx.fill();
+    ctx.fillStyle = '#F4F6F3'; ctx.font = '650 13px "Public Sans", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('engine', cx, cy + 4.5);
+  }
+  const at = (pts, f) => { const i = Math.max(0, Math.min(pts.length - 1, f * (pts.length - 1))); const a = pts[Math.floor(i)], b = pts[Math.ceil(i)], k = i % 1; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+  function frame(now) {
+    if (start === null) start = now;
+    const prog = Math.min(1, (now - start) / DUR);
+    ctx.clearRect(0, 0, W, H);
+    const tNow = prog * (1 + TRAVEL * 2);
+    let lo = 0, hi = rows.length;
+    const minT = (tNow - TRAVEL * 2) * span, maxT = tNow * span;
+    // rows are sorted; find the visible window
+    while (lo < hi && rows[lo][0] < minT) lo++;
+    let shown = [0, 0, 0];
+    for (let i = lo; i < rows.length && rows[i][0] <= maxT; i++) {
+      const [m, ch, o] = rows[i];
+      const f = (tNow - m / span) / TRAVEL;      // 0..2: first half on the tributary, second half after the engine
+      if (f < 0 || f > 2) continue;
+      let p, col = COLORS[ch];
+      if (f < 1) p = at(paths[ch], f);
+      else if (o === 0) p = at(tail.main, f - 1);
+      else if (o === 2) { p = at(tail.drain, f - 1); col = '#B3412E'; }
+      else { p = at(tail.eddy, f - 1); col = '#66737C'; }
+      ctx.beginPath(); ctx.arc(p[0], p[1], o === 0 ? 2.6 : 3.4, 0, 6.283); ctx.fillStyle = col; ctx.globalAlpha = f < 1 ? .85 : .95; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    pill();
+    const day = new Date(t0 + Math.min(1, prog) * span * 60000);
+    $('#date').textContent = day.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' });
+    if (prog < 1) raf = requestAnimationFrame(frame);
+    else { done = true; $('#play').textContent = 'Replay'; ctx.clearRect(0, 0, W, H); $('#date').textContent = new Date(C.replay.end).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  }
+  function play() { cancelAnimationFrame(raf); start = null; done = false; $('#play').textContent = 'Replaying…'; raf = requestAnimationFrame(frame); }
+  $('#play').addEventListener('click', play);
+  if (still) { $('#date').textContent = new Date(C.replay.end).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }); }
+  else play();
+}
+
+/* ── message inspector ───────────────────────────────── */
+function inspector() {
+  const ex = C.examples;
+  const good = ex.filter((e) => e.outcome !== 'rejected'), bad = ex.filter((e) => e.outcome === 'rejected');
+  const li = (e) => `<li><button type="button" aria-pressed="false" data-seq="${e.seq}">${esc(e.title)}</button></li>`;
+  $('#picks').innerHTML = `<h3>Handled</h3><ul>${good.map(li).join('')}</ul><h3>Sent back</h3><ul>${bad.map(li).join('')}</ul>`;
+  $('#picks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.seq); });
+  show(ex[0].seq);
+}
+
+const OUTCOME = {
+  accepted: ['#2E7A46', 'Accepted', 'AA'],
+  duplicate: ['#66737C', 'Set aside as a resend', 'AA'],
+  rejected: ['#B3412E', 'Sent back', ''],
+};
+function icon(o) {
+  const c = OUTCOME[o][0];
+  if (o === 'accepted') return `<svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M4.5 8.2l2.3 2.3 4.7-5" stroke="#fff" stroke-width="1.8" fill="none"/></svg>`;
+  if (o === 'duplicate') return `<svg width="16" height="16" aria-hidden="true"><rect x="2" y="4" width="9" height="9" rx="2" fill="none" stroke="${c}" stroke-width="1.6"/><rect x="5" y="1.5" width="9" height="9" rx="2" fill="${c}"/></svg>`;
+  return `<svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="${c}"/><path d="M5 5l6 6M11 5l-6 6" stroke="#fff" stroke-width="1.8"/></svg>`;
+}
+
+function fieldsUsed(lineage) {
+  const used = new Set();
+  for (const [src] of lineage) for (const part of src.split(' / ')) {
+    const m = part.match(/^([A-Z0-9]{3})-(\d+)(?:\.(\d+))?/);
+    if (!m) continue;
+    if (m[1] === 'OBX' && m[3]) used.add(`OBX#${m[2]}-${m[3]}`); else if (m[1] === 'RXA' && part.includes('/')) used.add('RXA-6');
+    else used.add(`${m[1]}-${m[2]}`);
+  }
+  return used;
+}
+function srcKey(src) {
+  const m = src.match(/^([A-Z0-9]{3})-(\d+)(?:\.(\d+))?/);
+  if (!m) return null;
+  return m[1] === 'OBX' && m[3] ? `OBX#${m[2]}-${m[3]}` : `${m[1]}-${m[2]}`;
+}
+
+function renderHL7(raw, used) {
+  return raw.split('\r').filter(Boolean).map((line) => {
+    const name = line.slice(0, 3);
+    const parts = line.split('|');
+    const setId = parts[1];
+    return parts.map((v, i) => {
+      if (i === 0) return `<span class="seg" style="color:${name === 'MSH' ? '#182A2A' : '#2B6F92'}">${esc(v)}</span>`;
+      const pos = name === 'MSH' ? i + 1 : i;
+      const key = name === 'OBX' ? `OBX#${setId}-${pos}` : `${name}-${pos}`;
+      const title = `${name}-${pos}`;
+      return `<span class="f${used.has(key) ? ' u' : ''}" data-k="${key}" title="${title}">${esc(v)}</span>`;
+    }).join('<span class="sep">|</span>');
+  }).join('\n');
+}
+
+function show(seq) {
+  const e = C.examples.find((x) => x.seq === seq);
+  document.querySelectorAll('#picks button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.seq === seq)));
+  const [col, word, ackc] = OUTCOME[e.outcome];
+  const ack = e.outcome === 'rejected' ? (e.reasons && e.reasons[0].code === 'UNSUPPORTED_EVENT' || e.reasons[0].code === 'UNREADABLE' ? 'AR' : 'AE') : ackc;
+  const used = fieldsUsed(e.lineage);
+  let h = `<h3>${esc(e.title)}</h3><p class="why">${esc(e.why)}</p>
+    <div class="meta"><span class="pill">${icon(e.outcome)}${word}</span><span>ACK ${ack}</span><span>${SYSNAME[e.channel]} · ${esc(e.type || 'unreadable')}</span><span>message ${fmt(e.seq)} of ${fmt(C.summary.messages)}, arrived ${new Date(e.arrived).toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC</span></div>`;
+  if (e.reasons) h += e.reasons.map((r) => `<p class="reason"><b>${esc(r.code)}</b>${esc(r.text)}</p>`).join('');
+  if (e.note) h += `<p class="reason" style="border-left-color:#66737C"><b style="color:#4B565E">RESEND</b>${esc(e.note)}</p>`;
+  if (e.warnings?.length) h += [...new Map(e.warnings.map((w) => [w.text, w])).values()].slice(0, 3).map((w) => `<p class="reason warn"><b>${esc(w.code)}</b>${esc(w.text)}</p>`).join('');
+  h += `<div class="cols2" style="margin-top:16px"><div><p class="boxlabel">The message as received${e.bom ? ' (began with an invisible byte-order mark)' : ''}</p><pre class="hl7" id="raw">${renderHL7(e.raw, used)}</pre></div><div>`;
+  if (e.lineage.length) {
+    const row = ([src, val, dst]) => `<tr data-k="${esc(srcKey(src) || '')}"><td>${esc(src)}</td><td>${esc(val)}</td><td>${esc(dst)}</td></tr>`;
+    const head = e.lineage.slice(0, 12), rest = e.lineage.slice(12);
+    h += `<p class="boxlabel">Where each value went</p><table class="lin"><tbody>${head.map(row).join('')}</tbody></table>`;
+    if (rest.length) h += `<details class="json" style="margin-top:6px"><summary>${rest.length} more rows</summary><table class="lin"><tbody>${rest.map(row).join('')}</tbody></table></details>`;
+  } else h += `<p class="boxlabel">Nothing was loaded</p><p style="font-size:15px">The engine returned a negative acknowledgement to ${SYSNAME[e.channel]} with the reason above and kept the message in the dead-letter queue, so it can be fixed and resent.</p>`;
+  if (e.patient) h += evidence(e.patient);
+  h += `</div></div>`;
+  if (e.resources.length) h += `<details class="json"><summary>The FHIR resources it produced (${e.resources.length})</summary><pre>${esc(JSON.stringify(e.resources, null, 2))}</pre></details>`;
+  $('#panel').innerHTML = h;
+  $('#panel').querySelectorAll('tr[data-k]').forEach((tr) => {
+    const k = tr.dataset.k;
+    tr.addEventListener('mouseenter', () => document.querySelectorAll(`#raw .f[data-k="${k}"]`).forEach((f) => { f.classList.add('lit'); f.scrollIntoView({ block: 'nearest' }); }));
+    tr.addEventListener('mouseleave', () => document.querySelectorAll('#raw .f.lit').forEach((f) => f.classList.remove('lit')));
+  });
+}
+
+function evidence(p) {
+  const how = { 'known record': `Record ${esc(p.record)} was already known, so no matching was needed.`,
+    'linked': `Linked to <b>${esc(p.name)}</b> (${esc(p.id)}) with a score of ${p.score}, over the link threshold of 10.5.`,
+    'new person': `No one close enough: a new person, ${esc(p.id)}.`,
+    'new person, needs review': `Closest is <b>${esc(p.candidate_name)}</b> (${esc(p.candidate)}) at ${p.score}, below 10.5, so ${esc(p.id)} was created and the pair queued for a person to check.` }[p.how];
+  let h = `<p class="boxlabel" style="margin-top:18px">Who is this?</p><p class="verdict">${how}</p>`;
+  if (p.evidence?.length) {
+    h += `<div class="evidence">${p.evidence.map(([k, v]) => {
+      const w = Math.min(50, Math.abs(v) * 4.5);
+      return `<div class="ev"><span>${esc(k)}</span><span class="bar"><i style="${v >= 0 ? `left:50%;width:${w}%;background:#2E7A46` : `right:50%;width:${w}%;background:#B3412E`}"></i></span><span class="n">${v > 0 ? '+' : ''}${v}</span></div>`;
+    }).join('')}</div>`;
+  }
+  return h;
+}
+
+/* ── identity ────────────────────────────────────────── */
+function identity() {
+  const id = C.score.identity, sw = id.threshold_sweep;
+  $('#who-sub').innerHTML = `Each system numbers its patients differently, so the engine decides who is who by comparing details. Here ${fmt(id.records)} records from three systems describe ${id.people_in_truth} people, 9 of them generated look-alikes. Every pair of records was linked correctly: ${fmt(id.pairs_linked_correctly)} right links, ${id.wrong_merges} wrong merges, ${id.missed_links} missed. The chart shows where errors start if the link threshold moves.`;
+  const W = 560, H = 300, L = 46, R = 20, T = 20, B = 44;
+  const xs = sw.map((r) => r.link_at), x = (v) => L + (v - xs[0]) / (xs[xs.length - 1] - xs[0]) * (W - L - R);
+  const ymax = Math.max(...sw.map((r) => Math.max(r.wrong_merges, r.missed_links)), 10);
+  const capped = (v) => Math.min(v, 60);
+  const y = (v) => T + (1 - capped(v) / 60) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wrong merges fall to zero at a link threshold of 10 and missed links start rising at 12.">`;
+  [0, 20, 40, 60].forEach((g) => { s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="#C9D2CC"/><text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${g}${g === 60 ? '+' : ''}</text>`; });
+  xs.forEach((v) => { if (Number.isInteger(v)) s += `<text x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`; });
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">score needed to link two records automatically</text>`;
+  s += `<rect x="${x(10)}" y="${T}" width="${x(11) - x(10)}" height="${H - T - B}" fill="#2E7A46" opacity=".09"/>`;
+  s += `<line x1="${x(10.5)}" x2="${x(10.5)}" y1="${T}" y2="${H - B}" stroke="#182A2A" stroke-width="1.5" stroke-dasharray="3 3"/><text class="lbl" x="${x(10.5) + 6}" y="${T + 12}">10.5, used here</text>`;
+  const line = (k, c) => `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${sw.map((r) => `${x(r.link_at)},${y(r[k])}`).join(' ')}"/>` + sw.map((r) => `<circle cx="${x(r.link_at)}" cy="${y(r[k])}" r="4.5" fill="${c}" stroke="#F4F6F3" stroke-width="2" data-t="${r.link_at}|${k}|${r[k]}"/>`).join('');
+  s += line('wrong_merges', '#B3412E') + line('missed_links', '#2B6F92');
+  s += `<text class="lbl" x="${x(5.5)}" y="${y(sw[0].wrong_merges) - 12}" style="fill:#B3412E">wrong merges</text><text class="lbl" x="${x(12.8)}" y="${y(34)}" text-anchor="end" style="fill:#2B6F92">missed links</text>`;
+  s += `</svg><p class="note">Counts are record pairs. Thresholds from 10 to 11 make no mistakes on this data. The threshold was chosen by looking at this same data, so treat the perfect score as optimistic.</p>`;
+  $('#sweep').innerHTML = s;
+  $('#sweep').querySelectorAll('circle').forEach((c) => {
+    const [t, k, v] = c.dataset.t.split('|');
+    c.addEventListener('mousemove', (e) => showTip(e, `At ${t}: ${v} ${k === 'wrong_merges' ? 'wrong merges' : 'missed links'}`));
+    c.addEventListener('mouseleave', hideTip);
+  });
+  $('#review').innerHTML = C.review.map((r) => `<li><b>${esc(r.new_name)}</b> (${esc(r.new_person)}) or <b>${esc(r.match_name)}</b> (${esc(r.possible_match)})? Score ${r.score}.<small>${esc(r.evidence.map(([k, v]) => `${k} ${v > 0 ? '+' : ''}${v}`).join(', '))}</small></li>`).join('') || '<li>Nothing waiting.</li>';
+  $('#merges').innerHTML = C.merges.map((m) => `<li><b>${esc(m.name)}</b> has two registration numbers: keep ${esc(m.keep)}, merge ${esc(m.merge.join(', '))}.<small>The newer number came from a second registration with a typo or nickname.</small></li>`).join('');
+}
+
+/* ── scorecard ───────────────────────────────────────── */
+function meter(label, ok, of, note) {
+  const pct = of ? ok / of : 1;
+  return `<div class="meter"><span>${esc(label)}</span><span class="v"><b>${fmt(ok)}</b> of ${fmt(of)}</span><span class="m"><i style="width:${(pct * 100).toFixed(2)}%"></i></span>${note ? `<small>${esc(note)}</small>` : ''}</div>`;
+}
+function scorecard() {
+  const s = C.score, f = s.faults, v = s.visits, l = s.labs, im = s.vaccinations, d = s.demographics, id = s.identity;
+  const gapN = Object.values(C.gaps).reduce((a, g) => a + g.count, 0);
+  const missingType = v.type.of - v.type.correct;
+  $('#score').innerHTML = `
+    <div><h3>Messages</h3>
+      ${meter('Broken messages sent back', f['broken rejected'], f['broken sent'])}
+      ${meter('Resends recognised', f['duplicates caught'], f['duplicates sent'])}
+      ${meter('Good messages accepted', f['clean sent'] - f['clean rejected'], f['clean sent'])}
+      <p class="note">Rejections by reason: ${Object.entries(C.reasons).map(([k, n]) => `${k.toLowerCase().replace(/_/g, ' ')} ${n}`).join(', ')}.</p></div>
+    <div><h3>People</h3>
+      ${meter('Record pairs linked correctly', id.pairs_linked_correctly, id.pairs_linked_correctly + id.wrong_merges + id.missed_links)}
+      ${['family name', 'first name', 'birth date', 'street', 'phone'].map((k) => meter(k[0].toUpperCase() + k.slice(1), d[k].correct, d[k].of)).join('')}</div>
+    <div><h3>Visits</h3>
+      ${meter('Visits that reached the record', v.delivered, v['in truth'], 'the rest were in rejected messages')}
+      ${meter('Fully correct', v['fully correct'], v.delivered)}
+      ${meter('Start time', v.start.correct, v.start.of)}${meter('End time (inpatient and emergency)', v.end.correct, v.end.of)}
+      <p class="note">${missingType} visits have no visit type: their registration message was sent back, so they are known only from lab results, which don't carry one.</p></div>
+    <div><h3>Lab results</h3>
+      ${meter('Results that reached the record', l.delivered, l['in truth'], 'the rest were in rejected messages')}
+      ${meter('Fully correct', l['fully correct'], l.delivered)}
+      ${meter('Right patient and visit', l.patient.correct, l.patient.of)}
+      ${meter('LOINC code', l['LOINC code'].correct, l['LOINC code'].of)}
+      ${meter('Value (after unit conversion)', l.value.correct, l.value.of, fmt(l['converted from SI units']) + ' converted from SI')}
+      <p class="note">${fmt(gapN)} results use the two local codes the lab introduced in June 2026. They are in the record with the lab's own code and flagged, which is why their LOINC code and converted value are missing until the mapping table is updated.</p></div>
+    <div><h3>Vaccinations</h3>
+      ${meter('Reached the record', im.delivered, im['in truth'])}
+      ${meter('Right vaccine, date and person', im['fully correct'], im.delivered)}</div>
+    <div><h3>FHIR</h3>
+      ${meter('Resources valid against the R4 models', C.validation.checked - C.validation.invalid, C.validation.checked)}
+      <p class="note">Checked with ${esc(C.validation.validator)}. This checks structure, data types and required fields, not terminology bindings or profiles.</p></div>`;
+}
+
+/* ── rebuilt charts ──────────────────────────────────── */
+function charts() {
+  const ppl = [...C.people].sort((a, b) => b.n_labs - a.n_labs);
+  $('#person').innerHTML = ppl.map((p) => `<option value="${p.id}">${esc(p.name)} · ${p.visits.length} visits, ${p.n_labs} lab results</option>`).join('');
+  $('#person').addEventListener('change', () => chart($('#person').value));
+  chart(ppl[0].id);
+}
+const T0 = new Date('2024-12-01').getTime(), T1 = new Date('2026-12-01').getTime();
+function chart(id) {
+  const p = C.people.find((x) => x.id === id);
+  const age = Math.floor((new Date('2026-11-25') - new Date(p.birthDate)) / 3.156e10);
+  $('#whoami').innerHTML = `<b>${esc(p.name)}</b>, ${p.gender}, ${age} · ${esc(p.city)} · known to ${p.records.length} record${p.records.length > 1 ? 's' : ''}: ${p.records.map((r) => esc(r.value)).join(', ')}`;
+  const W = 1180, H = 92, L = 10, R = 10, x = (d) => L + (new Date(d).getTime() - T0) / (T1 - T0) * (W - L - R);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of ${p.visits.length} visits and ${p.vaccines.length} vaccinations">`;
+  s += `<line x1="${L}" x2="${W - R}" y1="34" y2="34" stroke="#C9D2CC"/><line x1="${L}" x2="${W - R}" y1="66" y2="66" stroke="#C9D2CC"/>`;
+  for (let m = 0; m <= 24; m += 3) { const d = new Date(2024, 11 + m, 1); s += `<line x1="${x(d)}" x2="${x(d)}" y1="24" y2="72" stroke="#DDE4DF"/><text x="${x(d)}" y="88" text-anchor="middle">${d.toLocaleDateString('en-CA', { month: 'short', year: '2-digit' })}</text>`; }
+  s += `<text x="${L}" y="18">Visits</text>`;
+  p.visits.forEach(([d, cls, ty]) => { const big = cls === 'IMP' || cls === 'EMER'; s += `<rect x="${x(d) - (big ? 5 : 3)}" y="${34 - (big ? 8 : 6)}" width="${big ? 10 : 6}" height="${big ? 16 : 12}" rx="2" fill="${big ? '#B3412E' : '#B5791A'}" data-tip="${esc(d)} · ${esc({ AMB: 'outpatient', EMER: 'emergency', IMP: 'inpatient', HH: 'home health', VR: 'virtual' }[cls] || cls)} · ${esc(ty)}"/>`; });
+  s += `<text x="${L}" y="58" style="visibility:${p.vaccines.length ? 'visible' : 'hidden'}">Vaccinations</text>`;
+  p.vaccines.forEach(([d, v]) => { s += `<circle cx="${x(d)}" cy="66" r="5" fill="#0B8C6B" data-tip="${esc(d)} · ${esc(v)}"/>`; });
+  s += `</svg>`;
+  $('#timeline').innerHTML = s;
+  const order = ['Hemoglobin A1c', 'Glucose', 'eGFR', 'Creatinine', 'Total cholesterol', 'LDL cholesterol', 'HDL cholesterol', 'Urea nitrogen'];
+  const series = order.filter((k) => p.labs[k]?.length);
+  $('#sparks').innerHTML = series.length ? series.map((k) => spark(k, p.labs[k])).join('') : '<p class="note">No lab series for this person in these two years.</p>';
+  document.querySelectorAll('#timeline [data-tip], #sparks [data-tip]').forEach((el) => {
+    el.addEventListener('mousemove', (e) => showTip(e, esc(el.dataset.tip)));
+    el.addEventListener('mouseleave', hideTip);
+  });
+}
+function spark(name, pts) {
+  const W = 300, H = 92, L = 4, R = 44, T = 10, B = 16;
+  const vals = pts.map((q) => q[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .15 || Math.abs(hi) * .1 || 1;
+  const x = (d) => L + (new Date(d).getTime() - T0) / (T1 - T0) * (W - L - R), y = (v) => T + (1 - (v - lo + pad) / (hi - lo + 2 * pad)) * (H - T - B);
+  const last = pts[pts.length - 1];
+  let s = `<div class="spark"><h4>${esc(name)}</h4><div class="last">latest ${last[1]} ${esc(last[2])} on ${esc(last[0])} · ${pts.length} result${pts.length > 1 ? 's' : ''}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)}: ${pts.length} results">`;
+  s += `<text x="${W - R}" y="${y(hi) + 4}" text-anchor="end">${hi}</text>${hi !== lo ? `<text x="${W - R}" y="${y(lo) + 4}" text-anchor="end">${lo}</text>` : ''}`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#C9D2CC"/><text x="${L}" y="${H - 2}">Dec 2024</text><text x="${W - R}" y="${H - 2}" text-anchor="end">Nov 2026</text>`;
+  if (pts.length > 1) s += `<polyline fill="none" stroke="#2B6F92" stroke-width="2" points="${pts.map((q) => `${x(q[0])},${y(q[1])}`).join(' ')}"/>`;
+  s += pts.map((q) => `<circle cx="${x(q[0])}" cy="${y(q[1])}" r="4" fill="#2B6F92" stroke="#F4F6F3" stroke-width="2" data-tip="${esc(q[0])}: ${q[1]} ${esc(q[2])}"/>`).join('');
+  return s + `</svg></div>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1775 @@
+{
+ "resourceType": "Bundle",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "https://tributary.example/fhir/Patient/p00001",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p00001",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "MR"
+        }
+       ]
+      },
+      "system": "https://tributary.example/id/northgate-mrn",
+      "value": "N2762257"
+     },
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "SS"
+        }
+       ]
+      },
+      "system": "http://hl7.org/fhir/sid/us-ssn",
+      "value": "999-27-7063"
+     },
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "MR"
+        }
+       ]
+      },
+      "system": "https://tributary.example/id/harbour-rx-mrn",
+      "value": "441039745"
+     },
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "MR"
+        }
+       ]
+      },
+      "system": "https://tributary.example/id/meridian-lab-mrn",
+      "value": "ML622996"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "family": "Skiles",
+      "given": [
+       "Adolfo",
+       "Donny"
+      ]
+     }
+    ],
+    "gender": "male",
+    "birthDate": "1959-08-30",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "555-774-8505",
+      "use": "home"
+     }
+    ],
+    "address": [
+     {
+      "line": [
+       "807 Jenkins Highlands Apt 38"
+      ],
+      "city": "Needham",
+      "state": "MA",
+      "postalCode": "02492",
+      "country": "US"
+     }
+    ],
+    "maritalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+       "code": "D",
+       "display": "Divorced"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Encounter/e-v18714213",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "e-v18714213",
+    "status": "arrived",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/northgate-visit",
+      "value": "V18714213"
+     }
+    ],
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "period": {
+     "start": "2025-12-07T23:22:50+00:00"
+    },
+    "serviceProvider": {
+     "display": "RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "162673000",
+        "display": "General examination of patient (procedure)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Encounter/e-v53398297",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "e-v53398297",
+    "status": "arrived",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/northgate-visit",
+      "value": "V53398297"
+     }
+    ],
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "period": {
+     "start": "2024-12-01T23:22:50+00:00"
+    },
+    "serviceProvider": {
+     "display": "RENAISSANCE FAMILY MEDICINE OF WELLESLEY LLC"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "162673000",
+        "display": "General examination of patient (procedure)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/DiagnosticReport/r-l472671377",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "r-l472671377",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L472671377"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "57698-3",
+       "display": "Lipid panel with direct LDL - Serum or Plasma"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "LPWD-S",
+       "display": "Lipid panel with direct LDL - Serum or Plasma"
+      }
+     ],
+     "text": "Lipid panel with direct LDL - Serum or Plasma"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "issued": "2024-12-02T00:22:50+00:00",
+    "result": [
+     {
+      "reference": "Observation/o-l472671377-1"
+     },
+     {
+      "reference": "Observation/o-l472671377-2"
+     },
+     {
+      "reference": "Observation/o-l472671377-3"
+     },
+     {
+      "reference": "Observation/o-l472671377-4"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/DiagnosticReport/r-l502226033",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "r-l502226033",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L502226033"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "HAHB-B",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "issued": "2024-12-02T00:22:50+00:00",
+    "result": [
+     {
+      "reference": "Observation/o-l502226033-1"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/DiagnosticReport/r-l517673186",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "r-l517673186",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L517673186"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "HAHB-B",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "issued": "2025-12-08T00:22:50+00:00",
+    "result": [
+     {
+      "reference": "Observation/o-l517673186-1"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/DiagnosticReport/r-l866722310",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "r-l866722310",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0",
+       "display": "Basic metabolic panel - Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "BMPB-B",
+       "display": "Basic metabolic panel - Blood"
+      }
+     ],
+     "text": "Basic metabolic panel - Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "issued": "2025-12-08T00:22:50+00:00",
+    "result": [
+     {
+      "reference": "Observation/o-l866722310-1"
+     },
+     {
+      "reference": "Observation/o-l866722310-2"
+     },
+     {
+      "reference": "Observation/o-l866722310-3"
+     },
+     {
+      "reference": "Observation/o-l866722310-4"
+     },
+     {
+      "reference": "Observation/o-l866722310-5"
+     },
+     {
+      "reference": "Observation/o-l866722310-6"
+     },
+     {
+      "reference": "Observation/o-l866722310-7"
+     },
+     {
+      "reference": "Observation/o-l866722310-8"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/DiagnosticReport/r-l952733720",
+   "resource": {
+    "resourceType": "DiagnosticReport",
+    "id": "r-l952733720",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+        "code": "LAB"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "51990-0",
+       "display": "Basic metabolic panel - Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "BMPB-B",
+       "display": "Basic metabolic panel - Blood"
+      }
+     ],
+     "text": "Basic metabolic panel - Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "issued": "2024-12-02T00:22:50+00:00",
+    "result": [
+     {
+      "reference": "Observation/o-l952733720-1"
+     },
+     {
+      "reference": "Observation/o-l952733720-2"
+     },
+     {
+      "reference": "Observation/o-l952733720-3"
+     },
+     {
+      "reference": "Observation/o-l952733720-4"
+     },
+     {
+      "reference": "Observation/o-l952733720-5"
+     },
+     {
+      "reference": "Observation/o-l952733720-6"
+     },
+     {
+      "reference": "Observation/o-l952733720-7"
+     },
+     {
+      "reference": "Observation/o-l952733720-8"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l472671377-1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l472671377-1",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L472671377-1"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2093-3",
+       "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CSP3-S",
+       "display": "Cholesterol [Mass/volume] in Serum or Plasma"
+      }
+     ],
+     "text": "Cholesterol [Mass/volume] in Serum or Plasma"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 177.1086,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l472671377-2",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l472671377-2",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L472671377-2"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2571-8",
+       "display": "Triglyceride [Mass/volume] in Serum or Plasma"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "TSP-S",
+       "display": "Triglyceride [Mass/volume] in Serum or Plasma"
+      }
+     ],
+     "text": "Triglyceride [Mass/volume] in Serum or Plasma"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 110.7125,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l472671377-3",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l472671377-3",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L472671377-3"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "18262-6",
+       "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CLSP-S",
+       "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direc"
+      }
+     ],
+     "text": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 112.143,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l472671377-4",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l472671377-4",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L472671377-4"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2085-9",
+       "display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CHSP-S",
+       "display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+      }
+     ],
+     "text": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 42.537,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l502226033-1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l502226033-1",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L502226033-1"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "HAHB-B",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 6.2,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l517673186-1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l517673186-1",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L517673186-1"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "HAHB-B",
+       "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+     ],
+     "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 6.01,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-1",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-1"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2339-0",
+       "display": "Glucose [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "GB-B",
+       "display": "Glucose [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Glucose [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 81.072,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-2",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-2",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-2"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6299-2",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "UNB-B",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Urea nitrogen [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 10.6438,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-3",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-3",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-3"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4",
+       "display": "Creatinine [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CB2-B",
+       "display": "Creatinine [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Creatinine [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 0.9726,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-4",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-4",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-4"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "49765-1",
+       "display": "Calcium [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CB3-B",
+       "display": "Calcium [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Calcium [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 9.6994,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-5",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-5",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-5"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2947-0",
+       "display": "Sodium [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "SB-B",
+       "display": "Sodium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Sodium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 143.04,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-6",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-6",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-6"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6298-4",
+       "display": "Potassium [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "PB-B",
+       "display": "Potassium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Potassium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 4.83,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-7",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-7",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-7"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2069-3",
+       "display": "Chloride [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CB-B",
+       "display": "Chloride [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Chloride [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 107.33,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l866722310-8",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l866722310-8",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L866722310-8"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "20565-8",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CDTB-B",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Carbon dioxide, total [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v18714213"
+    },
+    "effectiveDateTime": "2025-12-07T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 27.25,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-1",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-1",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-1"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2339-0",
+       "display": "Glucose [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "GB-B",
+       "display": "Glucose [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Glucose [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 73.8656,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-2",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-2",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-2"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6299-2",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "UNB-B",
+       "display": "Urea nitrogen [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Urea nitrogen [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 9.2433,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-3",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-3",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-3"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "38483-4",
+       "display": "Creatinine [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CB2-B",
+       "display": "Creatinine [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Creatinine [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 1.0631,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-4",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-4",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-4"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "49765-1",
+       "display": "Calcium [Mass/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CB3-B",
+       "display": "Calcium [Mass/volume] in Blood"
+      }
+     ],
+     "text": "Calcium [Mass/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 8.6573,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-5",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-5",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-5"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2947-0",
+       "display": "Sodium [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "SB-B",
+       "display": "Sodium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Sodium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 136.49,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-6",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-6",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-6"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "6298-4",
+       "display": "Potassium [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "PB-B",
+       "display": "Potassium [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Potassium [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 4.54,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-7",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-7",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-7"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2069-3",
+       "display": "Chloride [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CB-B",
+       "display": "Chloride [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Chloride [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 102.13,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Observation/o-l952733720-8",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "o-l952733720-8",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/meridian-accession",
+      "value": "L952733720-8"
+     }
+    ],
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "20565-8",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      },
+      {
+       "system": "https://tributary.example/CodeSystem/meridian-lab-codes",
+       "code": "CDTB-B",
+       "display": "Carbon dioxide, total [Moles/volume] in Blood"
+      }
+     ],
+     "text": "Carbon dioxide, total [Moles/volume] in Blood"
+    },
+    "subject": {
+     "reference": "Patient/p00001"
+    },
+    "encounter": {
+     "reference": "Encounter/e-v53398297"
+    },
+    "effectiveDateTime": "2024-12-01T23:22:50+00:00",
+    "valueQuantity": {
+     "value": 28.62,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Immunization/i-rx51142742",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "i-rx51142742",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/harbour-rx-order",
+      "value": "RX51142742"
+     }
+    ],
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "140",
+       "display": "Influenza, split virus, trivalent, PF"
+      }
+     ],
+     "text": "Influenza, split virus, trivalent, PF"
+    },
+    "patient": {
+     "reference": "Patient/p00001"
+    },
+    "occurrenceDateTime": "2025-12-07T23:22:50+00:00",
+    "primarySource": true,
+    "doseQuantity": {
+     "value": 0.5,
+     "unit": "mL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Immunization/i-rx51229763",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "i-rx51229763",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/harbour-rx-order",
+      "value": "RX51229763"
+     }
+    ],
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "133",
+       "display": "Pneumococcal conjugate PCV 13"
+      }
+     ],
+     "text": "Pneumococcal conjugate PCV 13"
+    },
+    "patient": {
+     "reference": "Patient/p00001"
+    },
+    "occurrenceDateTime": "2024-12-01T23:22:50+00:00",
+    "primarySource": true,
+    "doseQuantity": {
+     "value": 0.5,
+     "unit": "mL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Immunization/i-rx53263871",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "i-rx53263871",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/harbour-rx-order",
+      "value": "RX53263871"
+     }
+    ],
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "140",
+       "display": "Influenza, split virus, trivalent, PF"
+      }
+     ],
+     "text": "Influenza, split virus, trivalent, PF"
+    },
+    "patient": {
+     "reference": "Patient/p00001"
+    },
+    "occurrenceDateTime": "2024-12-01T23:22:50+00:00",
+    "primarySource": true,
+    "doseQuantity": {
+     "value": 0.5,
+     "unit": "mL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mL"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://tributary.example/fhir/Immunization/i-rx58160771",
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "i-rx58160771",
+    "identifier": [
+     {
+      "system": "https://tributary.example/id/harbour-rx-order",
+      "value": "RX58160771"
+     }
+    ],
+    "status": "completed",
+    "vaccineCode": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/cvx",
+       "code": "33",
+       "display": "pneumococcal polysaccharide vaccine, 23 valent"
+      }
+     ],
+     "text": "pneumococcal polysaccharide vaccine, 23 valent"
+    },
+    "patient": {
+     "reference": "Patient/p00001"
+    },
+    "occurrenceDateTime": "2025-12-07T23:22:50+00:00",
+    "primarySource": true,
+    "doseQuantity": {
+     "value": 0.5,
+     "unit": "mL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mL"
+    }
+   }
+  }
+ ]
+}

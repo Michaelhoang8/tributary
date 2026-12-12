@@ -1,0 +1,79 @@
+# tributary
+
+**A working hospital interface engine, measured against the patient records its messages came from.** In a hospital, the registration desk, the lab and the pharmacy each run their own system, each with its own patient numbers, and they report in HL7 v2, an old pipe-delimited message format. tributary reads those messages, rejects the broken ones with a reason, works out which records belong to the same person, translates local lab codes and units, and builds one FHIR R4 record per patient. It works the way hospital integration teams' engines do. The messages are generated from real synthetic patient records, so every result can be checked against what it should have said.
+
+**Live console: https://michaelhoang8.github.io/tributary/**
+
+![Two years of messages flowing from three hospital systems into the engine, then a look at individual messages](docs/media/walkthrough.gif)
+
+## Results
+
+One run over two years of messages (December 2024 to November 2026):
+
+| | |
+|---|---|
+| Messages | 2,364 HL7 v2.5.1 messages: 946 from registration (ADT), 1,115 from the lab (ORU), 303 from a pharmacy (VXU) |
+| Broken messages | 64 of 64 sent back with the right reason (impossible dates, missing patient segment, empty final results, unreadable headers, unsupported events); 0 good messages wrongly rejected |
+| Resends | 74 of 74 recognised and acknowledged without being applied twice |
+| Patient matching | 291 records from three systems describe 107 people: 278 of 278 record pairs linked correctly, no wrong merges. 3 look-alike cases were held for human review, and 8 merge requests went back to registration for its own duplicate records |
+| Lab results | 5,950 of the 6,030 delivered results fully correct (code, value, unit, time, patient, visit), with 1,580 converted from SI units. The other 80 use two local codes the lab introduced without notice, and are flagged as a terminology gap |
+| Visits and vaccinations | 828 of 835 visits fully correct; all 290 delivered vaccinations correct |
+| FHIR | 8,297 resources, all valid against the FHIR R4 (4.0.1) models |
+
+Results that never arrived (247 lab results, 15 visits, 2 vaccinations) were in messages the engine rightly sent back.
+
+![The map: three source systems, the engine, and what came out](docs/media/overview.png)
+
+## What the engine does
+
+For every message, in the order it arrived:
+
+1. **Reads and checks it.** It reads the delimiters and segments, then checks the rules for that message type: a patient segment with a record number, real dates, a visit number, and results that have values. A message that fails is answered with a negative acknowledgement (`AE` or `AR`) and kept in a dead-letter queue with plain-language reasons.
+2. **Drops resends.** The same sender and control ID seen twice gets an `AA` so the sender stops retrying, and nothing is applied a second time.
+3. **Works out who the patient is.** A master patient index scores each new record against everything known about each person: SSN, surname, first name (with a nickname table), birth date (including day and month swapped), sex, postal code, street and phone. Above 10.5 it links automatically. Between 5 and 10.5 it creates a new person and puts the pair on a review list, because a wrong merge puts one person's results in another's chart.
+4. **Translates codes and units.** Local lab codes map to LOINC through a mapping table. The lab reports chemistry in SI units (mmol/L, µmol/L), so values are converted to match the LOINC code's mass-per-volume units, and both the local and LOINC codes are kept. Unknown codes are kept with the lab's own code and flagged, never dropped.
+5. **Builds FHIR R4.** Patient, Encounter, DiagnosticReport, Observation and Immunization. Patient details come from the best source for each field: registration over pharmacy over lab, and within one record the latest update wins, so an `A08` corrects a typo. Every value carries a trace back to the HL7 field it came from.
+
+![One lab panel: the raw message, where each value went, and the unit conversions](docs/media/inspector.png)
+
+![Why the engine decided a lab record with a swapped birth date belongs to this person](docs/media/matching-evidence.png)
+
+## How it is tested
+
+- **Ground truth.** 98 synthetic people from Synthea's published FHIR R4 sample data, plus 9 generated look-alikes to make matching hard: twins, a son with his father's name at the same address, and strangers who share a name and birthday.
+- **A simulated feed.** Three fictional systems report on those people with realistic habits: upper-case names and SI units at the lab, nicknames and old addresses at the pharmacy, duplicate registrations with typos at the front desk, a registration outage that delivers a day's messages late, and lab codes that change mid-stream. A seeded fault injector adds resends and broken messages. Every quirk and fault goes into an answer key.
+- **A scorer the engine can't see.** After the run, the scorer compares the FHIR output with the Synthea records, using the answer key, and replays patient matching at thresholds from 5 to 16 to show where wrong merges and missed links begin.
+- **19 unit tests** cover the parser, the matching rules, the message checks, unit conversion and record assembly. A CI quality gate fails the build if any broken message gets through, any good message is rejected, any wrong merge appears, or any FHIR resource is invalid.
+
+![Where wrong merges and missed links start as the link threshold moves](docs/media/who-is-who.png)
+
+![Every number measured against the source records](docs/media/scorecard.png)
+
+![A patient's chart rebuilt entirely from the FHIR output](docs/media/rebuilt-chart.png)
+
+## Run it
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+tools/fetch-data.sh                 # Synthea sample data at a pinned commit, checksum verified
+python -m pytest -q tests
+python -m tributary all             # simulate the feed, run the engine, score it, build the console data
+python tools/check.py               # the quality gate
+python -m http.server -d site 8000  # open http://localhost:8000
+```
+
+Outputs land in `build/`: the feed and its answer key, the FHIR NDJSON, ACKs, the dead-letter queue, the review list, merge requests and the score. `examples/` has the first messages of the feed and one patient's FHIR output.
+
+## Honest scope
+
+- **I wrote the simulator and the engine.** The feed's quirks and faults are ones I designed, so the engine is tested against problems I knew to expect. Real feeds have stranger ones. The value is in the method: an answer key the engine never sees, and a score for every field.
+- **The matching threshold was tuned on the same data.** The threshold sweep showed 10 to 11 as the error-free band, and 10.5 sits in the middle. On a real population you would tune on labelled pairs held out from the evaluation, so treat the perfect matching score as optimistic. The sweep is published for exactly this reason.
+- **The nickname table covers the simulator's nicknames.** It is a general list of 116 common pairs, but it was written alongside the simulator.
+- **FHIR checks are structural.** Resources are validated with the `fhir.resources` R4 models (structure, data types, required elements). They are not checked against terminology bindings or profiles such as US Core, and not yet with HL7's official validator.
+- **No transport layer.** Messages are read from a file in arrival order. There is no MLLP listener, so no real-time ACK timing and no FHIR server.
+- **Small and synthetic.** 107 people over two years, US addresses (Synthea's Massachusetts population). Everyone here is synthetic, and the hospital system names are fictional.
+
+## Credits
+
+Synthea sample data © The MITRE Corporation, Apache License 2.0, fetched at test time and not stored in this repo. LOINC codes appear as published by Regenstrief in the Synthea data. The console uses Literata, Public Sans and JetBrains Mono, all under the SIL Open Font License.
