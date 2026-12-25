@@ -1,12 +1,38 @@
 # tributary
 
-**A working hospital interface engine, measured against the patient records its messages came from.** In a hospital, the registration desk, the lab and the pharmacy each run their own system, each with its own patient numbers, and they report in HL7 v2, an old pipe-delimited message format. tributary reads those messages, rejects the broken ones with a reason, works out which records belong to the same person, translates local lab codes and units, and builds one FHIR R4 record per patient. It works the way hospital integration teams' engines do. The messages are generated from real synthetic patient records, so every result can be checked against what it should have said.
+<p align="center"><img src="docs/media/share.webp" alt="A hospital message is pasted in. A copy appears beside it with the patient's details changed, and coloured pills say what every line means" width="100%"></p>
 
-**Live console: https://michaelhoang8.github.io/tributary/**
+In a hospital, the front desk, the lab and the pharmacy all have their own computers, and each one gives you a different
+number. tributary reads the messages they send each other, sends back the broken ones, works out which records are the same
+person, and puts everything together as one chart.
 
-![Two years of messages flowing from three hospital systems into the engine, then a look at individual messages](docs/media/walkthrough.gif)
+It's tested on 2,364 messages about made-up patients whose real story is known, so every answer can be marked.
 
-## Results
+**[See it working](https://michaelhoang8.github.io/tributary/)**
+
+## Is it safe to send?
+
+When a message goes wrong, somebody has to show it to the people who can fix it. But it's full of the patient. This page
+tells you what a message says in plain words, and gives you a copy without the person in it.
+
+**[Try it](https://michaelhoang8.github.io/tributary/share.html)**. It has examples, and nothing you paste leaves the page.
+
+| | Messages | Still gave the person away |
+| --- | --- | --- |
+| Straight from the hospital | 2,351 | 0 |
+| With a note added that gave them away | 2,103 | 0 |
+
+Crossing out the patient's line isn't enough, because people type things like "Mrs White will ring back" in the notes. So it
+goes through every part that's meant to be about a person, then looks for everything it found there in the rest of the
+message, however it's written. My first go missed somebody called An, because it's also a word.
+
+The same person always gets the same made-up name, and the gaps between days stay right, so you can still follow the problem.
+Mr White's white blood cells are still white blood cells. Anything it doesn't recognise is marked in red for you to read.
+
+I wrote those notes myself, so real ones will be stranger. It can't know a nickname, or a relative who isn't in the message.
+Read the copy before you send it.
+
+## How well the engine does
 
 One run over two years of messages (December 2024 to November 2026):
 
@@ -66,7 +92,7 @@ python -m http.server -d site 8000  # open http://localhost:8000
 
 Outputs land in `build/`: the feed and its answer key, the FHIR NDJSON, ACKs, the dead-letter queue, the review list, merge requests and the score. `examples/` has the first messages of the feed and one patient's FHIR output.
 
-## Honest scope
+## Good to know
 
 - **I wrote the simulator and the engine.** The feed's quirks and faults are ones I designed, so the engine is tested against problems I knew to expect. Real feeds have stranger ones. The value is in the method: an answer key the engine never sees, and a score for every field.
 - **The matching threshold was tuned on the same data.** The threshold sweep showed 10 to 11 as the error-free band, and 10.5 sits in the middle. On a real population you would tune on labelled pairs held out from the evaluation, so treat the perfect matching score as optimistic. The sweep is published for exactly this reason.
@@ -77,4 +103,4 @@ Outputs land in `build/`: the feed and its answer key, the FHIR NDJSON, ACKs, th
 
 ## Credits
 
-Synthea sample data © The MITRE Corporation, Apache License 2.0, fetched at test time and not stored in this repo. LOINC codes appear as published by Regenstrief in the Synthea data. The console uses Literata, Public Sans and JetBrains Mono, all under the SIL Open Font License.
+Synthea sample data © The MITRE Corporation, Apache License 2.0, fetched at test time and not stored in this repo. LOINC codes appear as published by Regenstrief in the Synthea data. The console uses Literata, Public Sans and JetBrains Mono, and the sharing page uses Gabarito, all under the SIL Open Font License.

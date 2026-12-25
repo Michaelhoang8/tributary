@@ -31,6 +31,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Take the person out of every message, then look for them
+        run: |
+          node share/measure.mjs && git diff --exit-code share/results.json
+          node --test share/*.test.mjs
+          pip install -q playwright pillow && playwright install --with-deps chromium
+          python -m http.server 8000 -d site > /dev/null 2>&1 & echo $! > /tmp/pid
+          sleep 1; python tools/browser_check.py http://localhost:8000/share.html; kill "$(cat /tmp/pid)"
       - name: HL7 FHIR Validator (pinned 7.0.10, checksum verified) over every resource
         run: tools/run-validator.sh
       - name: Add the validator's findings to the console data

@@ -1,0 +1,49 @@
+{
+ "plain": {
+  "crossed": {
+   "messages": 2351,
+   "leaked": 69,
+   "name": 0,
+   "born": 0,
+   "phone": 0,
+   "street": 0,
+   "town": 69,
+   "number": 0
+  },
+  "copy": {
+   "messages": 2351,
+   "leaked": 0,
+   "name": 0,
+   "born": 0,
+   "phone": 0,
+   "street": 0,
+   "town": 0,
+   "number": 0
+  }
+ },
+ "notes": {
+  "crossed": {
+   "messages": 2103,
+   "leaked": 2103,
+   "name": 880,
+   "born": 589,
+   "phone": 179,
+   "street": 162,
+   "town": 69,
+   "number": 293
+  },
+  "copy": {
+   "messages": 2103,
+   "leaked": 0,
+   "name": 0,
+   "born": 0,
+   "phone": 0,
+   "street": 0,
+   "town": 0,
+   "number": 0
+  }
+ },
+ "unread": 0,
+ "nobody": 13,
+ "visit": 0
+}
